@@ -1,8 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900");
 @import "tailwindcss";
 
 :root {
     --map-province-active: #99ccfd;
     --map-province-inactive: #c5e1ef;
-    --map-province-stroke-active: #80b5e7;
-    --map-province-stroke-inactive: #e4f0fb;
+    --map-province-hover: #ceb66f;
+    --map-province-stroke-active: #567fa6;
+    --map-province-stroke-inactive: #6fa0ce;
+    --map-province-stroke-hover: #a79359;
+}
+
+@theme {
+    --font-geist: "Geist", sans-serif;
+}
+
+body {
+    @apply font-(family-name:--font-geist);
 }
