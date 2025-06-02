@@ -1,9 +1,5 @@
-import CubaMap from "./modules/map/CubaMap";
+import AppRoutes from "@/routes/routes";
 
 export default function App() {
-    return (
-        <div>
-            <CubaMap />
-        </div>
-    );
+    return <AppRoutes />;
 }
