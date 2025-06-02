@@ -65,10 +65,11 @@ export function LoginForm() {
     return (
         <div className="absolute flex justify-center w-full bottom-[10vh] z-10">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6 w-100 container glass c-shadow-lg m-4">
-                <FormHeader title="Inicio de Sesión" description="Introdusca sus credenciales para acceder" />
+                <FormHeader title="Inicio de Sesión" description="Introdusca sus credenciales" />
 
                 <InputContainer inputId="username" label="Nombre">
                     <Input
+                        autoFocus
                         ref={usernameRef}
                         id="username"
                         type="text"

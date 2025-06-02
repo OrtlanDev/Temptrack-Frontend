@@ -2,8 +2,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
     /* map */
     --map-province-active: #99ccfd;
@@ -22,15 +20,15 @@
     --popover-foreground: oklch(29.3% 0.066 243.157);
     --primary: oklch(29.3% 0.066 243.157);
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
+    --secondary: oklch(0.97 0.0125 236.62);
     --secondary-foreground: oklch(0.44 0.0468 243.44);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0.0125 236.62);
+    --muted-foreground: oklch(0.4 0.0381 237.58);
+    --accent: oklch(0.97 0.0125 236.62);
+    --accent-foreground: oklch(0.48 0.1142 245.26);
     --destructive: oklch(0.51 0.2086 28.62 / 0.75);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
+    --border: oklch(0.93 0.0218 235 / 0.5);
+    --input: oklch(0.93 0.0218 235);
     --ring: oklch(0.65 0.0223 243.58 / 0);
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
@@ -41,9 +39,9 @@
     --sidebar-foreground: oklch(29.3% 0.066 243.157);
     --sidebar-primary: oklch(0.205 0 0);
     --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent: oklch(0.97 0.0125 236.62);
     --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-border: oklch(0.93 0.0218 235);
     --sidebar-ring: oklch(0.708 0 0);
 }
 
@@ -89,7 +87,7 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
-.dark {
+/* .dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
@@ -121,7 +119,7 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
-}
+} */
 
 @layer base {
     * {
@@ -153,11 +151,11 @@
 }
 
 .input {
-    @apply pr-10 bg-none rounded-none border-[0_0_1px_0] border-border placeholder:text-secondary-foreground focus:border-secondary-foreground! transition-all duration-300;
+    @apply pr-10 bg-none! rounded-none border-[0_0_1px_0] border-border placeholder:text-secondary-foreground focus:border-secondary-foreground! transition-all duration-300;
 }
 
 .glass {
-    @apply bg-white/30 border border-gray-100 backdrop-blur-lg;
+    @apply bg-white/30! border! border-gray-100/30! backdrop-blur-lg!;
 }
 
 .container {
@@ -168,6 +166,18 @@
     @apply shadow-xl shadow-sky-950/10;
 }
 
+.c-shadow-md {
+    @apply shadow-lg shadow-sky-800/10;
+}
+
 .c-font {
     @apply font-(family-name:--font-geist);
+}
+
+.flex-between {
+    @apply flex items-center justify-between;
+}
+
+.flex-center {
+    @apply flex items-center justify-center;
 }

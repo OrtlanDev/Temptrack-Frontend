@@ -1,6 +1,7 @@
 import LoginPage from "@/modules/auth/pages/LoginPage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 // import { PrivateRoute } from '@/components/private-route';
+import MainLayout from "@/layouts/MainLayout";
 import AnalyticsPage from "../modules/analytics/pages/AnalyticsPage";
 
 export default function AppRoutes() {
@@ -9,20 +10,9 @@ export default function AppRoutes() {
             <Routes>
                 <Route path="/" element={<Navigate to="/login" replace />} />
                 <Route path="/login" element={<LoginPage />} />{" "}
-                <Route path="/dashboard/analytics" element={<AnalyticsPage />} />{" "}
-                {/* <Route
-                        path="/dashboard"
-                        element={
-                            <PrivateRoute>
-                                <MainLayout />
-                            </PrivateRoute>
-                        }
-                    >
-                        <Route path="analytics" element={<AnalyticsPage />} />
-                        <Route path="temperatures" element={<TemperaturesPage />} />
-                        <Route path="users" element={<UsersPage />} />
-                        <Route path="my-account" element={<MyAccountPage />} />
-                    </Route> */}
+                <Route path="/dashboard" element={<MainLayout />}>
+                    <Route path="analytics" element={<AnalyticsPage />} />
+                </Route>
             </Routes>
         </BrowserRouter>
     );

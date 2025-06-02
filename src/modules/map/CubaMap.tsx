@@ -39,15 +39,15 @@ const CubaMap: React.FC = () => {
     // const activeProvinces = provinceList.filter((p) => p.isActive);
 
     return (
-        <div className="w-full max-w-4xl mx-auto p-4">
+        <div className="w-full h-full">
             <motion.svg
                 viewBox="0 0 800 280"
-                className="w-full h-auto border border-gray-100 scale-110 p-4 mt-20"
+                className="h-full glass container c-shadow-md"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
             >
-                <defs>
+                {/* <defs>
                     <filter id="map-outline-shadow" x="-50%" y="-50%" width="200%" height="200%">
                         <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="dilated" />
                         <feGaussianBlur in="dilated" stdDeviation="0" result="blurred" />
@@ -59,31 +59,31 @@ const CubaMap: React.FC = () => {
                             <feMergeNode in="SourceGraphic" />
                         </feMerge>
                     </filter>
-                </defs>
+                </defs> */}
 
-                <g filter="url(#map-outline-shadow)">
-                    {provinceList.map((province) => (
-                        <RegionPath
-                            key={province.id}
-                            id={province.id}
-                            name={province.name}
-                            coordinates={province.coordinates}
-                            fill={province.isActive ? "var(--map-province-active)" : "var(--map-province-inactive)"}
-                            stroke={
-                                province.isActive
-                                    ? "var(--map-province-stroke-active)"
-                                    : "var(--map-province-stroke-inactive)"
-                            }
-                            onClick={() => toggleProvince(province.id)}
-                            animate={{
-                                fill: province.isActive ? "var(--map-province-active)" : "var(--map-province-inactive)",
-                            }}
-                            province={province}
-                            onHoverStart={handleHoverStart}
-                            onHoverEnd={handleHoverEnd}
-                        />
-                    ))}
-                </g>
+                {/* <g filter="url(#map-outline-shadow)"> */}
+                {provinceList.map((province) => (
+                    <RegionPath
+                        key={province.id}
+                        id={province.id}
+                        name={province.name}
+                        coordinates={province.coordinates}
+                        fill={province.isActive ? "var(--map-province-active)" : "var(--map-province-inactive)"}
+                        stroke={
+                            province.isActive
+                                ? "var(--map-province-stroke-active)"
+                                : "var(--map-province-stroke-inactive)"
+                        }
+                        onClick={() => toggleProvince(province.id)}
+                        animate={{
+                            fill: province.isActive ? "var(--map-province-active)" : "var(--map-province-inactive)",
+                        }}
+                        province={province}
+                        onHoverStart={handleHoverStart}
+                        onHoverEnd={handleHoverEnd}
+                    />
+                ))}
+                {/* </g> */}
             </motion.svg>
             <AnimatePresence>
                 {hoveredProvince && (
