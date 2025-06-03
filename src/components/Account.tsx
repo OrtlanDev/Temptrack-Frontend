@@ -5,11 +5,14 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuthStore } from "@/modules/auth/store/auth-store";
 import { LogOut, UserRound } from "lucide-react";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 export default function UserAvatar() {
+    const logout = useAuthStore((state) => state.logout);
+
     const [isOpen, setIsOpen] = useState(false);
     const navigate = useNavigate();
 
@@ -17,8 +20,8 @@ export default function UserAvatar() {
     const user = userString ? JSON.parse(userString) : { username: "User", role: "None" };
 
     const handleLogout = () => {
-        localStorage.removeItem("user");
-        navigate("/login");
+        logout();
+        navigate("/auth/login");
     };
 
     return (

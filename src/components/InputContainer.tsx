@@ -8,7 +8,7 @@ type InputContainerProps = {
 
 const InputContainer = ({ children, inputId, label }: InputContainerProps) => (
     <div>
-        <Label htmlFor={inputId} className="mb-2 ml-3">
+        <Label htmlFor={inputId} className="mb-2 ml-3 select-none cursor-pointer">
             {label}
         </Label>
         {children}

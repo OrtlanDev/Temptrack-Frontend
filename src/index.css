@@ -167,7 +167,7 @@
 }
 
 .c-shadow-md {
-    @apply shadow-lg shadow-sky-800/10;
+    @apply shadow-sm shadow-sky-800/10;
 }
 
 .c-font {

@@ -1,6 +1,4 @@
 import axiosInstance from "@/api/axios-instance";
-import axios from "axios";
-import type { ErrorResponse } from "../types/errorResponse.types";
 import type { User } from "../types/user.types";
 
 interface AuthResponse {
@@ -11,24 +9,53 @@ interface AuthResponse {
     };
     user: User;
 }
+
+interface RegisterResponse {
+    user: User;
+}
+
+interface IsFirstStart {
+    isFirstStart: boolean;
+}
+
+interface BackendIsFirstStart {
+    is_first_start: boolean;
+}
+
 async function login(username: string, password: string): Promise<AuthResponse> {
-    try {
-        const response = await axiosInstance.post<AuthResponse>("/auth/login/", {
-            username,
-            password,
-        });
-        return response.data;
-    } catch (error) {
-        if (axios.isAxiosError<ErrorResponse>(error)) {
-            const serverMessage = error.response?.data?.message;
-            throw new Error(serverMessage ?? "Authentication error");
-        }
-        throw new Error((error as Error).message ?? "Unknown authentication error");
-    }
+    const res = await axiosInstance.post<AuthResponse>("/auth/login/", {
+        username,
+        password,
+    });
+    return res.data;
+}
+
+async function registerDirector(username: string, password: string): Promise<AuthResponse> {
+    const res = await axiosInstance.post<AuthResponse>("/auth/register/", {
+        username,
+        password,
+    });
+    return res.data;
+}
+
+async function registerMeteorologist(username: string, password: string): Promise<RegisterResponse> {
+    const res = await axiosInstance.post<RegisterResponse>("/auth/register/", {
+        username,
+        password,
+    });
+    return res.data;
+}
+
+async function isFirstStart(): Promise<IsFirstStart> {
+    const res = await axiosInstance.get<BackendIsFirstStart>("/auth/");
+    return { isFirstStart: res.data.is_first_start };
 }
 
 export const authService = {
     login,
+    registerDirector,
+    registerMeteorologist,
+    isFirstStart,
 };
 
 export default authService;

@@ -1,18 +1,26 @@
+import AuthLayout from "@/modules/auth/layouts/AuthLayout";
 import LoginPage from "@/modules/auth/pages/LoginPage";
+import RegisterPage from "@/modules/auth/pages/RegisterPage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-// import { PrivateRoute } from '@/components/private-route';
-import MainLayout from "@/layouts/MainLayout";
 import AnalyticsPage from "../modules/analytics/pages/AnalyticsPage";
+import PrivateRoute from "./PrivateRoute";
 
 export default function AppRoutes() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename="/temptrack">
             <Routes>
-                <Route path="/" element={<Navigate to="/login" replace />} />
-                <Route path="/login" element={<LoginPage />} />{" "}
-                <Route path="/dashboard" element={<MainLayout />}>
+                <Route path="/" element={<Navigate to="/auth/login" replace />} />
+
+                <Route path="/auth" element={<AuthLayout />}>
+                    <Route path="login" element={<LoginPage />} />
+                    <Route path="register" element={<RegisterPage />} />
+                </Route>
+
+                <Route path="/dashboard" element={<PrivateRoute />}>
                     <Route path="analytics" element={<AnalyticsPage />} />
                 </Route>
+
+                <Route path="*" element={<Navigate to="/auth/login" replace />} />
             </Routes>
         </BrowserRouter>
     );

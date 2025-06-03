@@ -9,6 +9,7 @@ type AuthState = {
     isLoading: boolean;
     error: string | null;
     login: (username: string, password: string) => Promise<void>;
+    registerDirector: (username: string, password: string) => Promise<void>;
     logout: () => void;
 };
 
@@ -29,6 +30,29 @@ export const useAuthStore = create<AuthState>((set) => ({
 
         try {
             const { auth, user } = await authService.login(username, password);
+
+            set({
+                user,
+                access: auth.access,
+                refresh: auth.refresh,
+                isLoading: false,
+            });
+
+            localStorage.setItem("access", auth.access);
+            localStorage.setItem("refresh", auth.refresh);
+            localStorage.setItem("user", JSON.stringify(user));
+        } catch (err: any) {
+            set({
+                error: err.message,
+                isLoading: false,
+            });
+        }
+    },
+
+    registerDirector: async (username, password) => {
+        set({ isLoading: true, error: null });
+        try {
+            const { auth, user } = await authService.registerDirector(username, password);
 
             set({
                 user,

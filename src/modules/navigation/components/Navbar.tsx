@@ -39,7 +39,7 @@ const NavLinkItem = ({ title, Icon, url }: NavItemProps) => (
 
 const Logo = () => (
     <div className="flex-center gap-2">
-        <img src="/src/assets/logo.png" alt="logo" className="w-9" />
+        <img src="/src/assets/logo.svg" alt="logo" className="w-9" />
         <span className="text-foreground font-bold tracking-[.15rem]">GESTOR DEL CLIMA</span>
     </div>
 );

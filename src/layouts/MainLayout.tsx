@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 
 export default function MainLayout() {
     return (
-        <div className="min-h-screen grid grid-cols-1 bg-gradient-to-r from-sky-600/55 to-sky-600/15">
+        <div className="min-h-screen grid grid-cols-1 bg-sky-100">
             <Navbar />
             <main className="flex mx-40">
                 <Outlet />

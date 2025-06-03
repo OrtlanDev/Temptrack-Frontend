@@ -9,6 +9,7 @@ import { useAuthStore } from "@/modules/auth/store/auth-store";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import authService from "../services/auth-service";
 
 export function LoginForm() {
     const [username, setUsername] = useState("");
@@ -23,11 +24,25 @@ export function LoginForm() {
     const navigate = useNavigate();
     const inputErrorClass = error ? "border-b-destructive!" : "";
 
-    // navigation
     useEffect(() => {
         if (access) {
             navigate("/dashboard/analytics");
         }
+
+        const checkFirstStart = async () => {
+            try {
+                const { isFirstStart } = await authService.isFirstStart();
+
+                if (isFirstStart) {
+                    navigate("/auth/register");
+                    return;
+                }
+            } catch (error) {
+                console.error("Error checking first start:", error);
+            }
+        };
+
+        checkFirstStart();
     }, [access, navigate]);
 
     // toast
@@ -63,9 +78,12 @@ export function LoginForm() {
         setter(e.target.value);
     };
     return (
-        <div className="absolute flex justify-center w-full bottom-[10vh] z-10">
+        <div className="absolute flex justify-center w-full bottom-[8vh] z-10">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6 w-100 container glass c-shadow-lg m-4">
-                <FormHeader title="Inicio de Sesión" description="Introdusca sus credenciales" />
+                <FormHeader
+                    title="Inicio de Sesión"
+                    description="Introdusca sus credenciales para acceder a su cuenta"
+                />
 
                 <InputContainer inputId="username" label="Nombre">
                     <Input
