@@ -1,5 +1,4 @@
-import { FormHeader } from "@/components/Form";
-import InputContainer from "@/components/InputContainer";
+import { FormHeader, InputContainer } from "@/components/Form";
 import { LoadingAnimation } from "@/components/LoadingAnimation";
 import { ErrorToaster } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -82,7 +81,7 @@ export function RegisterForm() {
                     description="Introdusca sus credenciales para crear la cuenta de administración"
                 />
 
-                <InputContainer inputId="username" label="Nombre">
+                <InputContainer id="username" label="Nombre">
                     <Input
                         autoFocus
                         ref={usernameRef}
@@ -96,7 +95,7 @@ export function RegisterForm() {
                     />
                 </InputContainer>
 
-                <InputContainer inputId="password" label="Contraseña">
+                <InputContainer id="password" label="Contraseña">
                     <Input
                         id="password"
                         type="password"

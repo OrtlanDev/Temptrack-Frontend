@@ -1,4 +1,5 @@
 import UserAvatar from "@/components/Account";
+import { LogoAndText } from "@/components/Brand";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
@@ -22,8 +23,8 @@ const NavLinkItem = ({ title, Icon, url }: NavItemProps) => (
                     className={cn(
                         "button button-md transition-colors px-3 py-1.5 rounded-full font-medium",
                         isActive
-                            ? "text-accent-foreground"
-                            : "text-muted-foreground hover:text-accent-foreground hover:bg-muted/30 hover:glass hover:shadow-sm shadow-sky-800/10 hover:-translate-0.25 transition-all duration-300"
+                            ? "text-foreground"
+                            : "text-secondary-foreground hover:text-foreground hover:bg-white/30 hover:glass hover:shadow-sm shadow-sky-800/10 hover:-translate-0.25 transition-all duration-300"
                     )}
                     asChild
                 >
@@ -37,13 +38,6 @@ const NavLinkItem = ({ title, Icon, url }: NavItemProps) => (
     </NavigationMenuItem>
 );
 
-const Logo = () => (
-    <div className="flex-center gap-2">
-        <img src="/src/assets/logo.svg" alt="logo" className="w-9" />
-        <span className="text-foreground font-bold tracking-[.15rem]">GESTOR DEL CLIMA</span>
-    </div>
-);
-
 export default function Navbar() {
     const navItems = [
         { title: "Analíticas", Icon: ChartColumn, url: "analytics" },
@@ -52,8 +46,8 @@ export default function Navbar() {
     ];
 
     return (
-        <nav className="flex-between fixed top w-full h-15 px-40 bg-sidebar shadow-sm shadow-sky-800/10 z-50  glass">
-            <Logo />
+        <nav className="flex-between fixed top w-full h-15 px-[8vw] bg-sidebar shadow-sm shadow-sky-800/10 z-50  glass">
+            <LogoAndText />
             <div className="flex-center ">
                 <NavigationMenu>
                     <NavigationMenuList className="flex-center gap-2 mr-2">

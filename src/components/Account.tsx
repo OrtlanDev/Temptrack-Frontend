@@ -35,7 +35,7 @@ export default function UserAvatar() {
                     </Avatar>
                     <div className="flex flex-col">
                         <span>{user.username}</span>
-                        <span className="text-xs text-muted-foreground -mt-1">{user.role}</span>
+                        <span className="text-xs text-secondary-foreground -mt-1">{user.role}</span>
                     </div>
                 </div>
             </DropdownMenuTrigger>

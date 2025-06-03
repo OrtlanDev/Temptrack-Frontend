@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Brand";
 import { Toaster } from "@/components/ui/sonner";
 import { Outlet } from "react-router-dom";
 
@@ -6,7 +7,7 @@ export default function AuthLayout() {
         <>
             <div className="grid grid-cols-1 h-screen sm:w-screen bg-gradient-to-r from-sky-600/60 to-yellow-100">
                 <div className="flex items-center justify-center">
-                    <Brand />
+                    <AuthHeader />
                 </div>
 
                 <Outlet />
@@ -20,10 +21,10 @@ export default function AuthLayout() {
     );
 }
 
-const Brand = () => (
+const AuthHeader = () => (
     <div className="flex flex-col  mx-4">
-        <div className="rounded-full bg-foreground flex-center absolute top-12 left-[50%] -translate-x-[50%] h-16 w-16 p-3">
-            <img src="/src/assets/logo.svg" alt="logo" />
+        <div className="absolute top-12 left-[50%] -translate-x-[50%] ">
+            <Logo />
         </div>
         <h1 className="text-[clamp(1.8rem,8vw,5rem)] text-center font-bold">Gestor Climatológico</h1>
         <p className="text-lg md:text-xl text-center text-secondary-foreground max-w-160 m-auto">
