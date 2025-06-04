@@ -1,12 +1,14 @@
+import { DatePicker } from "@/components/DatePicker";
 import { InputContainer } from "@/components/Form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
+import React, { useState } from "react";
 
 export default function TemperaturesForm() {
     const [value, setValue] = useState<string>("");
     const [location, setLocation] = useState<string>("La Habana");
+    const [date, setDate] = React.useState<Date | undefined>(new Date());
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -24,19 +26,23 @@ export default function TemperaturesForm() {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6 ">
-            <InputContainer id="TemperatureValue" label="Temperatura (°C)">
-                <Input
-                    id="TemperatureValue"
-                    type="number"
-                    step="0.1"
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                    placeholder="Ej. 36.5"
-                    required
-                    className="input"
-                />
-            </InputContainer>
-
+            <div className="grid grid-cols-2 gap-6">
+                <InputContainer id="TemperatureValue" label="Temperatura (°C)">
+                    <Input
+                        id="TemperatureValue"
+                        type="number"
+                        step="0.1"
+                        value={value}
+                        onChange={(e) => setValue(e.target.value)}
+                        placeholder="Ej. 36.5"
+                        required
+                        className="input"
+                    />
+                </InputContainer>
+                <InputContainer id="TimestampValue" label="Fecha y hora">
+                    <DatePicker />
+                </InputContainer>
+            </div>
             <InputContainer id="TemperatureProvince" label="Provincia">
                 <ProvinceSelector value={location} onChange={setLocation} />
             </InputContainer>
