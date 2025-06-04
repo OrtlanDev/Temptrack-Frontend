@@ -81,80 +81,78 @@ export default function TemperatureTable() {
     if (temperatures.length === 0) return <p className="p-4">No hay temperaturas registradas.</p>;
 
     return (
-        <div className="h-full min-h-0 flex flex-col">
-            <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-custom">
-                <table className="min-w-full table-auto border-collapse select-none ">
-                    <thead className="c-shadow-sm sticky top-0 z-10">
-                        {table.getHeaderGroups().map((headerGroup) => (
-                            <tr key={headerGroup.id}>
-                                {headerGroup.headers.map((header) => (
-                                    <th
-                                        key={header.id}
-                                        colSpan={header.colSpan}
-                                        className="p-2 text-left text-sm text-nowrap font-medium bg-[#E9F6FE] sticky top-0 z-10"
-                                    >
-                                        <div className="flex items-center space-x-2 font-bold">
-                                            {header.isPlaceholder
-                                                ? null
-                                                : flexRender(header.column.columnDef.header, header.getContext())}
+        <div className="h-auto min-h-0 overflow-y-auto overflow-x-hidden scrollbar-custom">
+            <table className="w-full table-auto border-collapse select-none">
+                <thead className="c-shadow-sm sticky top-0 z-10">
+                    {table.getHeaderGroups().map((headerGroup) => (
+                        <tr key={headerGroup.id}>
+                            {headerGroup.headers.map((header) => (
+                                <th
+                                    key={header.id}
+                                    colSpan={header.colSpan}
+                                    className="p-2 text-left text-sm text-nowrap font-medium bg-[#E9F6FE] sticky top-0 z-10"
+                                >
+                                    <div className="flex items-center space-x-2 font-bold">
+                                        {header.isPlaceholder
+                                            ? null
+                                            : flexRender(header.column.columnDef.header, header.getContext())}
 
-                                            {header.column.getCanSort() && (
-                                                <button
-                                                    className="inline-flex items-center justify-center w-4 h-4"
-                                                    onClick={header.column.getToggleSortingHandler()}
-                                                    aria-label="Ordenar"
-                                                >
-                                                    {header.column.getIsSorted() === "asc" ? (
-                                                        <div className="ml-4">
-                                                            <ArrowUpWideNarrow size={16} />
-                                                        </div>
-                                                    ) : header.column.getIsSorted() === "desc" ? (
-                                                        <div className="ml-4">
-                                                            <ArrowDownWideNarrow size={16} />
-                                                        </div>
-                                                    ) : (
-                                                        <div className="ml-4">
-                                                            <ArrowDownUp size={16} className="text-muted-foreground" />
-                                                        </div>
-                                                    )}
-                                                </button>
-                                            )}
-                                        </div>
-                                    </th>
+                                        {header.column.getCanSort() && (
+                                            <button
+                                                className="inline-flex items-center justify-center w-4 h-4"
+                                                onClick={header.column.getToggleSortingHandler()}
+                                                aria-label="Ordenar"
+                                            >
+                                                {header.column.getIsSorted() === "asc" ? (
+                                                    <div className="ml-4">
+                                                        <ArrowUpWideNarrow size={16} />
+                                                    </div>
+                                                ) : header.column.getIsSorted() === "desc" ? (
+                                                    <div className="ml-4">
+                                                        <ArrowDownWideNarrow size={16} />
+                                                    </div>
+                                                ) : (
+                                                    <div className="ml-4">
+                                                        <ArrowDownUp size={16} className="text-muted-foreground" />
+                                                    </div>
+                                                )}
+                                            </button>
+                                        )}
+                                    </div>
+                                </th>
+                            ))}
+                        </tr>
+                    ))}
+                </thead>
+
+                <tbody>
+                    {table.getRowModel().rows.length > 0 ? (
+                        table.getRowModel().rows.map((row) => (
+                            <tr
+                                key={row.id}
+                                className="hover:scale-x-[101%] hover:shadow-sm rounded-sm hover:shadow-sky-600/10 hover:bg-white/30 hover:cursor-pointer transition-all duration-100"
+                            >
+                                {row.getVisibleCells().map((cell) => (
+                                    <td
+                                        key={cell.id}
+                                        className={`p-2 text-sm border-b ${
+                                            cell.column.columnDef.meta?.className ?? "text-secondary-foreground"
+                                        }`}
+                                    >
+                                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                    </td>
                                 ))}
                             </tr>
-                        ))}
-                    </thead>
-
-                    <tbody>
-                        {table.getRowModel().rows.length > 0 ? (
-                            table.getRowModel().rows.map((row) => (
-                                <tr
-                                    key={row.id}
-                                    className="hover:scale-x-[101%] hover:shadow-sm rounded-sm hover:shadow-sky-600/10 hover:bg-white/30 hover:cursor-pointer transition-all duration-100"
-                                >
-                                    {row.getVisibleCells().map((cell) => (
-                                        <td
-                                            key={cell.id}
-                                            className={`p-2 text-sm border-b ${
-                                                cell.column.columnDef.meta?.className ?? "text-secondary-foreground"
-                                            }`}
-                                        >
-                                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan={columns.length} className="p-4 text-center text-gray-500">
-                                    No se encontraron registros.
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
-            </div>
+                        ))
+                    ) : (
+                        <tr>
+                            <td colSpan={columns.length} className="p-4 text-center text-gray-500">
+                                No se encontraron registros.
+                            </td>
+                        </tr>
+                    )}
+                </tbody>
+            </table>
         </div>
     );
 }
