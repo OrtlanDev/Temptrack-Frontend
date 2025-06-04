@@ -4,12 +4,10 @@
 
 :root {
     /* map */
-    --map-province-active: #99ccfd;
-    --map-province-inactive: #c5e1ef;
-    --map-province-hover: #ceb66f;
-    --map-province-stroke-active: #567fa6;
-    --map-province-stroke-inactive: #6fa0ce;
-    --map-province-stroke-hover: #a79359;
+    --map-province-active: oklch(29.3% 0.066 243.157);
+    --map-province-inactive: oklch(0.84 0.046 238.14);
+    --map-province-stroke-active: oklch(0.48 0.1142 245.26);
+    --map-province-stroke-inactive: oklch(0.72 0.0479 245.48);
     /* others */
     --radius: 0.625rem;
     --background: oklch(1 0 0);

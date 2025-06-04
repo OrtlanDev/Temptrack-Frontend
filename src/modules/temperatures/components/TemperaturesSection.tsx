@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { useTemperatureStore } from "../store/temperatures-store";
+import type { Temperature } from "../types/temperatures.types";
 import TemperaturesForm from "./TemperaturesForm";
 import TemperatureTable from "./TemperaturesTable";
 
@@ -32,8 +34,34 @@ const formVariants = {
 
 export default function TemperaturesSection() {
     const [isOpen, setIsOpen] = useState(false);
+    const [selectedTemperature, setSelectedTemperature] = useState<Temperature | null>(null);
 
-    const toggleForm = () => setIsOpen((prev) => !prev);
+    const addTemperature = useTemperatureStore((state) => state.addTemperature);
+    const updateTemperature = useTemperatureStore((state) => state.updateTemperature);
+
+    const handleAddClick = () => {
+        // Si abrimos para “añadir”, limpiamos la selección
+        setSelectedTemperature(null);
+        setIsOpen((prev) => !prev);
+    };
+
+    const handleRowClick = (temperature: Temperature) => {
+        // Abrir formulario en modo edición con datos precargados
+        setSelectedTemperature(temperature);
+        setIsOpen(true);
+    };
+
+    const handleSave = async (payload: Temperature | Omit<Temperature, "id">) => {
+        if ("id" in payload) {
+            // Modo edición
+            await updateTemperature(payload);
+        } else {
+            // Modo creación
+            await addTemperature(payload);
+        }
+        setSelectedTemperature(null);
+        setIsOpen(false);
+    };
 
     return (
         <>
@@ -42,7 +70,7 @@ export default function TemperaturesSection() {
                     <Title title="Registro de Temperaturas" />
                     <motion.div whileTap={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
                         <Button
-                            onClick={toggleForm}
+                            onClick={handleAddClick}
                             variant={isOpen ? "destructive" : "default"}
                             className="rounded-full min-w-16 shadow-sm active:shadow-none transition-colors"
                         >
@@ -56,7 +84,7 @@ export default function TemperaturesSection() {
                     </motion.div>
                 </div>
 
-                <div style={{ minHeight: isOpen ? 120 : 0, transition: "min-height 0.3s cubic-bezier(0.22,1,0.36,1)" }}>
+                <div style={{ minHeight: isOpen ? 200 : 0, transition: "min-height 0.3s cubic-bezier(0.22,1,0.36,1)" }}>
                     <AnimatePresence>
                         {isOpen && (
                             <motion.div
@@ -67,13 +95,13 @@ export default function TemperaturesSection() {
                                 exit="exit"
                                 style={{ willChange: "opacity, transform, filter" }}
                             >
-                                <TemperaturesForm />
+                                <TemperaturesForm initialData={selectedTemperature} onSave={handleSave} />
                             </motion.div>
                         )}
                     </AnimatePresence>
                 </div>
             </div>
-            <TemperatureTable />
+            <TemperatureTable onRowClick={handleRowClick} />
         </>
     );
 }

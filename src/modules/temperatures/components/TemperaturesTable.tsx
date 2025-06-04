@@ -13,16 +13,24 @@ import { useEffect, useMemo, useState } from "react";
 import { useTemperatureStore } from "../store/temperatures-store";
 import type { Temperature } from "../types/temperatures.types";
 
-export default function TemperatureTable() {
-    const { temperatures, isLoading, error, fetchTemperatures } = useTemperatureStore();
+type TemperatureTableProps = {
+    onRowClick?: (temperature: Temperature) => void;
+};
 
+export default function TemperatureTable({ onRowClick }: TemperatureTableProps) {
+    // Seleccionar únicamente fetchTemperatures, temperatures, isLoading, error
+    const fetchTemperatures = useTemperatureStore((state) => state.fetchTemperatures);
+    const temperatures = useTemperatureStore((state) => state.temperatures);
+    const isLoading = useTemperatureStore((state) => state.isLoading);
+    const error = useTemperatureStore((state) => state.error);
+
+    // Llamar a fetchTemperatures UNA SOLA VEZ al montar
     useEffect(() => {
         fetchTemperatures();
-    }, [fetchTemperatures]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-    const [sorting, setSorting] = useState<SortingState>([
-        { id: "timestamp", desc: true }, // orden inicial por fecha descendente
-    ]);
+    const [sorting, setSorting] = useState<SortingState>([{ id: "timestamp", desc: true }]);
 
     const columns = useMemo<ColumnDef<Temperature>[]>(
         () => [
@@ -96,7 +104,6 @@ export default function TemperatureTable() {
                                         {header.isPlaceholder
                                             ? null
                                             : flexRender(header.column.columnDef.header, header.getContext())}
-
                                         {header.column.getCanSort() && (
                                             <button
                                                 className="inline-flex items-center justify-center w-4 h-4"
@@ -130,6 +137,7 @@ export default function TemperatureTable() {
                         table.getRowModel().rows.map((row) => (
                             <tr
                                 key={row.id}
+                                onClick={() => onRowClick && onRowClick(row.original)}
                                 className="hover:scale-x-[101%] hover:shadow-sm rounded-sm hover:shadow-sky-600/10 hover:bg-white/30 hover:cursor-pointer transition-all duration-100"
                             >
                                 {row.getVisibleCells().map((cell) => (

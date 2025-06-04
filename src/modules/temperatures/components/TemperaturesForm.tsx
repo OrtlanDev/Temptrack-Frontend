@@ -5,51 +5,78 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, Clock, MapPin, Thermometer } from "lucide-react";
-import React, { useState } from "react";
-import { useTemperatureStore } from "../store/temperatures-store";
+import React, { useEffect, useRef, useState } from "react";
 import type { Temperature } from "../types/temperatures.types";
 
-type ProvinceSelectorProps = {
-    value: string;
-    onChange: (value: string) => void;
+type TemperaturesFormProps = {
+    initialData?: Temperature | null;
+    onSave: (payload: Temperature | Omit<Temperature, "id">) => Promise<void>;
 };
 
-export default function TemperaturesForm() {
+export default function TemperaturesForm({ initialData = null, onSave }: TemperaturesFormProps) {
     const MIN_TEMPERATURE = -20;
     const MAX_TEMPERATURE = 50;
-    const [value, setValue] = useState<string>("");
-    const [location, setLocation] = useState<string>("La Habana");
-    const [dateTime, setDateTime] = useState<Date>(new Date());
-    const initialDateRef = React.useRef<Date>(new Date());
-    const temperatureInputRef = React.useRef<HTMLInputElement>(null);
 
-    const addTemperature = useTemperatureStore((state) => state.addTemperature);
-    const isLoading = useTemperatureStore((state) => state.isLoading);
-    const error = useTemperatureStore((state) => state.error);
+    // Si viene initialData, precargar valores; si no, valores por defecto
+    const [value, setValue] = useState<string>(initialData ? initialData.value.toString() : "");
+    const [location, setLocation] = useState<string>(initialData ? initialData.location : "La Habana");
+    const [dateTime, setDateTime] = useState<Date>(initialData ? new Date(initialData.timestamp) : new Date());
+    const initialDateRef = useRef<Date>(initialData ? new Date(initialData.timestamp) : new Date());
+    const temperatureInputRef = useRef<HTMLInputElement>(null);
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [localError, setLocalError] = useState<string | null>(null);
+
+    // Cada vez que cambie initialData (selección de fila), actualizar los estados
+    useEffect(() => {
+        if (initialData) {
+            setValue(initialData.value.toString());
+            setLocation(initialData.location);
+            setDateTime(new Date(initialData.timestamp));
+            initialDateRef.current = new Date(initialData.timestamp);
+        } else {
+            // Si pasa a modo “nuevo”, limpiar campos
+            setValue("");
+            setLocation("La Habana");
+            setDateTime(new Date());
+            initialDateRef.current = new Date();
+        }
+    }, [initialData]);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const parsedValue = parseFloat(value);
+        setLocalError(null);
 
+        const parsedValue = parseFloat(value);
         if (isNaN(parsedValue) || parsedValue < MIN_TEMPERATURE || parsedValue > MAX_TEMPERATURE) {
+            setLocalError("Valor de temperatura fuera de rango");
             temperatureInputRef.current?.focus();
             return;
         }
 
-        const payload: Omit<Temperature, "id"> = {
-            value: parseFloat(value),
-            location,
-            timestamp: dateTime.toISOString(),
-        };
-
-        await addTemperature(payload);
-
-        setValue("");
-        if (dateTime.getTime() === initialDateRef.current.getTime()) {
-            setDateTime(new Date());
-            initialDateRef.current = new Date();
+        // Construir payload
+        if (initialData && initialData.id) {
+            // Modo editar
+            const payload: Temperature = {
+                id: initialData.id,
+                value: parsedValue,
+                location,
+                timestamp: dateTime.toISOString(),
+            };
+            setIsSubmitting(true);
+            await onSave(payload);
+            setIsSubmitting(false);
+        } else {
+            // Modo nuevo
+            const payload: Omit<Temperature, "id"> = {
+                value: parsedValue,
+                location,
+                timestamp: dateTime.toISOString(),
+            };
+            setIsSubmitting(true);
+            await onSave(payload);
+            setIsSubmitting(false);
         }
-        temperatureInputRef.current?.focus();
     };
 
     return (
@@ -67,8 +94,8 @@ export default function TemperaturesForm() {
                         required
                         className="input"
                         autoFocus
-                        min={-10}
-                        max={50}
+                        min={MIN_TEMPERATURE}
+                        max={MAX_TEMPERATURE}
                     />
                 </InputContainer>
                 <InputContainer id="TemperatureProvince" label="Provincia" icon={MapPin}>
@@ -79,22 +106,27 @@ export default function TemperaturesForm() {
                 <InputContainer id="DateValue" label="Fecha" icon={Calendar}>
                     <DatePicker value={dateTime} onChange={(d) => d && setDateTime(d)} />
                 </InputContainer>
-
                 <InputContainer id="TemperatureTime" label="Hora (hh:mm:ss)" icon={Clock}>
                     <TimePicker date={dateTime} setDate={(d) => d && setDateTime(d)} />
                 </InputContainer>
             </div>
 
-            {error && <p className="text-red-600">{error}</p>}
+            {localError && <p className="text-red-600">{localError}</p>}
 
-            <Button type="submit" className="w-full rounded-full" disabled={isLoading}>
-                {isLoading ? "Guardando..." : "Registrar"}
+            <Button type="submit" className="w-full rounded-full" disabled={isSubmitting}>
+                {isSubmitting
+                    ? initialData
+                        ? "Actualizando..."
+                        : "Guardando..."
+                    : initialData
+                    ? "Actualizar"
+                    : "Registrar"}
             </Button>
         </form>
     );
 }
 
-const ProvinceSelector = ({ value, onChange }: ProvinceSelectorProps) => {
+const ProvinceSelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
     return (
         <Select value={value} onValueChange={onChange}>
             <SelectTrigger id="province" className="w-full selection-input">
