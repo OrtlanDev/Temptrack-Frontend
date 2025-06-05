@@ -1,5 +1,5 @@
 import axiosInstance from "@/api/axios-instance";
-import type { Temperature } from "../types/temperatures.types";
+import type { Temperature } from "../types/temperature.types";
 
 async function getAllTemperatures(): Promise<Temperature[]> {
     const res = await axiosInstance.get<Temperature[]>("/temperatures/");

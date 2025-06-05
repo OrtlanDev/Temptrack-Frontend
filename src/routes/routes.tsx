@@ -1,8 +1,8 @@
 import AuthLayout from "@/modules/auth/layouts/AuthLayout";
 import LoginPage from "@/modules/auth/pages/LoginPage";
 import RegisterPage from "@/modules/auth/pages/RegisterPage";
+import AnalyticsPage from "@/modules/dashboard/pages/DashboardPage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import AnalyticsPage from "../modules/analytics/pages/AnalyticsPage";
 import PrivateRoute from "./PrivateRoute";
 
 export default function AppRoutes() {

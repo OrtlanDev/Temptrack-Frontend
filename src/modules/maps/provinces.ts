@@ -1,5 +1,5 @@
 export type Province = {
-    id: string;
+    id: number;
     name: string;
     coordinates: string;
     isActive: boolean;

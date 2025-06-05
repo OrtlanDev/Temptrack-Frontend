@@ -1,5 +1,5 @@
 export type Temperature = {
-    id: string;
+    id: number;
     value: number;
     location: string;
     timestamp: string;

@@ -2,7 +2,7 @@ import { motion, type MotionProps } from "framer-motion";
 import type { Province } from "./provinces";
 
 interface RegionPathProps {
-    id: string;
+    id: number;
     province: Province;
     name: string;
     coordinates: string;

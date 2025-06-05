@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import temperatureService from "../services/temperatures-service";
-import type { Temperature } from "../types/temperatures.types";
+import temperatureService from "../services/temperature-service";
+import type { Temperature } from "../types/temperature.types";
 
 type TemperatureState = {
     temperatures: Temperature[];
@@ -60,14 +60,14 @@ export const useTemperatureStore = create<TemperatureState>((set, get) => ({
         const previousTemps = get().temperatures;
 
         set({
-            temperatures: previousTemps.map((t) => (t.id === id.toString() ? { ...t, ...updatedData } : t)),
+            temperatures: previousTemps.map((t) => (t.id === id ? { ...t, ...updatedData } : t)),
             error: null,
         });
 
         try {
             const updated = await temperatureService.updateTemperature(Number(id), updatedData);
             set({
-                temperatures: get().temperatures.map((t) => (t.id === id.toString() ? updated : t)),
+                temperatures: get().temperatures.map((t) => (t.id === id ? updated : t)),
             });
         } catch (error: any) {
             set({
@@ -81,7 +81,7 @@ export const useTemperatureStore = create<TemperatureState>((set, get) => ({
         const previousTemps = get().temperatures;
 
         set({
-            temperatures: previousTemps.filter((t) => t.id !== id.toString()),
+            temperatures: previousTemps.filter((t) => t.id !== id),
             error: null,
         });
 

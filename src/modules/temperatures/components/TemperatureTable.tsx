@@ -10,8 +10,8 @@ import { formatDistance, subDays } from "date-fns";
 import { es } from "date-fns/locale";
 import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpWideNarrow } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useTemperatureStore } from "../store/temperatures-store";
-import type { Temperature } from "../types/temperatures.types";
+import { useTemperatureStore } from "../stores/temperature-store";
+import type { Temperature } from "../types/temperature.types";
 
 type TemperatureTableProps = {
     onRowClick?: (temperature: Temperature) => void;
@@ -89,16 +89,16 @@ export default function TemperatureTable({ onRowClick }: TemperatureTableProps) 
     if (temperatures.length === 0) return <p className="p-4">No hay temperaturas registradas.</p>;
 
     return (
-        <div className="h-auto min-h-0 overflow-y-auto overflow-x-hidden scrollbar-custom">
+        <div className="h-auto min-h-0 scrollbar-custom">
             <table className="w-full table-auto border-collapse select-none">
-                <thead className="c-shadow-sm sticky top-0 z-10">
+                <thead className="c-shadow-sm z-10  sticky top-0">
                     {table.getHeaderGroups().map((headerGroup) => (
                         <tr key={headerGroup.id}>
                             {headerGroup.headers.map((header) => (
                                 <th
                                     key={header.id}
                                     colSpan={header.colSpan}
-                                    className="p-2 text-left text-sm text-nowrap font-medium bg-[#E9F6FE] sticky top-0 z-10"
+                                    className="p-2 text-left text-sm text-nowrap font-medium bg-[#E9F6FE]  sticky top-0 z-10"
                                 >
                                     <div className="flex items-center space-x-2 font-bold">
                                         {header.isPlaceholder

@@ -7,7 +7,7 @@ import ProvinceTooltip from "./ProvinceTooltip";
 const CubaMap: React.FC = () => {
     const [provinceList, setProvinceList] = useState<Province[]>(() => provinces.map((p) => ({ ...p })));
 
-    const toggleProvince = (id: string) => {
+    const toggleProvince = (id: number) => {
         const updated = provinceList.map((province) =>
             province.id === id ? { ...province, isActive: !province.isActive } : province
         );

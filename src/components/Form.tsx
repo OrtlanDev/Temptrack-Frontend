@@ -25,7 +25,7 @@ export const FormHeader = ({ title, description }: FormHeaderProps) => (
 );
 
 export const InputContainer = ({ children, id, label, icon: Icon }: InputContainerProps) => (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 relative">
         <Label
             htmlFor={id}
             className="flex-center w-min text-nowrap gap-1 ml-3 select-none text-xs text-secondary-foreground cursor-pointer"
