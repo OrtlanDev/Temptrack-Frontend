@@ -6,7 +6,7 @@ function AnalyticsPage() {
     return (
         <>
             <div className="flex items-end h-screen w-screen">
-                <div className="grid grid-cols-3 grid-rows-2 gap-4 w-full mb-4 h-[calc(100%-92px)]">
+                <div className="grid grid-cols-3 grid-rows-2 gap-4 w-full mb-4 h-[calc(100%-2rem)]">
                     <div className="col-start-1 col-end-3">
                         <CubaMap />
                     </div>

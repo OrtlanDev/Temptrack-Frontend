@@ -1,10 +1,10 @@
 import UserAvatar from "@/components/Account";
-import { LogoAndText } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { NavigationMenuLink } from "@radix-ui/react-navigation-menu";
-import { ChartColumn, ThermometerSun, UsersRound } from "lucide-react";
+import { ThermometerSun, UserRound, UsersRound } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 type NavItemProps = {
@@ -13,22 +13,49 @@ type NavItemProps = {
     Icon: React.ComponentType<{ size?: number }>;
 };
 
-const NavSeparator = () => <Separator orientation="vertical" className="py-4 px-[.5px] mx-2 bg-border" />;
+export default function Navbar() {
+    const navItems = [
+        { title: "Analíticas", Icon: ThermometerSun, url: "analytics" },
+        { title: "Usuarios", Icon: UsersRound, url: "users" },
+        { title: "Mi Cuenta", Icon: UserRound, url: "accounts/me" },
+    ];
+
+    return (
+        <nav className="fixed top flex-between flex-col py-4 w-24 h-full z-50 glass c-shadow-md">
+            <div className="scale-75">
+                <Logo />
+            </div>
+            <div className="flex-center flex-col">
+                <NavigationMenu>
+                    <NavigationMenuList className="flex-center flex-col gap-4">
+                        {navItems.map((item) => (
+                            <NavLinkItem key={item.url} {...item} />
+                        ))}
+                        <NavSeparator />
+                    </NavigationMenuList>
+                </NavigationMenu>
+            </div>
+            <UserAvatar />
+        </nav>
+    );
+}
+
+const NavSeparator = () => <Separator orientation="vertical" className="py-4 px-[.5px] bg-border" />;
 
 const NavLinkItem = ({ title, Icon, url }: NavItemProps) => (
-    <NavigationMenuItem>
-        <NavLink to={url}>
+    <NavigationMenuItem className="w-full">
+        <NavLink to={url} className="w-full">
             {({ isActive }) => (
                 <NavigationMenuLink
                     className={cn(
-                        "button button-md transition-colors px-3 py-1.5 rounded-full font-medium",
+                        "transition-all rounded-lg p-2 text-xs w-full!",
                         isActive
-                            ? "text-foreground"
-                            : "text-secondary-foreground hover:text-foreground hover:bg-white/30 hover:glass hover:shadow-sm shadow-sky-800/10 hover:-translate-0.25 transition-all duration-300"
+                            ? " text-foreground font-medium"
+                            : "text-secondary-foreground/75 hover:text-foreground/90 transition-all duration-300"
                     )}
                     asChild
                 >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center flex-col gap-2">
                         <Icon size={20} />
                         <span>{title}</span>
                     </div>
@@ -37,28 +64,3 @@ const NavLinkItem = ({ title, Icon, url }: NavItemProps) => (
         </NavLink>
     </NavigationMenuItem>
 );
-
-export default function Navbar() {
-    const navItems = [
-        { title: "Analíticas", Icon: ChartColumn, url: "analytics" },
-        { title: "Temperaturas", Icon: ThermometerSun, url: "temperatures" },
-        { title: "Usuarios", Icon: UsersRound, url: "users" },
-    ];
-
-    return (
-        <nav className="flex-between fixed top w-full h-15 px-[8vw] bg-sidebar shadow-sm shadow-sky-800/10 z-50  glass">
-            <LogoAndText />
-            <div className="flex-center ">
-                <NavigationMenu>
-                    <NavigationMenuList className="flex-center gap-2 mr-2">
-                        {navItems.map((item) => (
-                            <NavLinkItem key={item.url} {...item} />
-                        ))}
-                        <NavSeparator />
-                    </NavigationMenuList>
-                </NavigationMenu>
-                <UserAvatar />
-            </div>
-        </nav>
-    );
-}
