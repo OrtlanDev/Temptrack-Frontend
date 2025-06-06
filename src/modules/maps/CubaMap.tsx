@@ -39,10 +39,10 @@ const CubaMap: React.FC = () => {
     // const activeProvinces = provinceList.filter((p) => p.isActive);
 
     return (
-        <div className="w-full h-full">
+        <>
             <motion.svg
                 viewBox="0 0 800 280"
-                className="h-full glass container c-shadow-md"
+                className="h-full"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
@@ -90,7 +90,7 @@ const CubaMap: React.FC = () => {
                     <ProvinceTooltip key={hoveredProvince.id} province={hoveredProvince} position={tooltipPos} />
                 )}
             </AnimatePresence>
-        </div>
+        </>
     );
 };
 

@@ -33,10 +33,6 @@ export default function UserAvatar() {
                             {user.username.toString()[0]}
                         </div>
                     </Avatar>
-                    {/* <div className="flex flex-col">
-                        <span>{user.username}</span>
-                        <span className="text-xs text-secondary-foreground -mt-1">{user.role}</span>
-                    </div> */}
                 </div>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="glass c-shadow-lg">

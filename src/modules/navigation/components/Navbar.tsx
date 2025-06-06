@@ -1,8 +1,8 @@
-import UserAvatar from "@/components/Account";
-import { Logo } from "@/components/Brand";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import UserAvatar from "@/modules/common/components/Account";
+import { Logo } from "@/modules/common/components/Brand";
 import { NavigationMenuLink } from "@radix-ui/react-navigation-menu";
 import { ThermometerSun, UserRound, UsersRound } from "lucide-react";
 import { NavLink } from "react-router-dom";
@@ -17,7 +17,7 @@ export default function Navbar() {
     const navItems = [
         { title: "Analíticas", Icon: ThermometerSun, url: "analytics" },
         { title: "Usuarios", Icon: UsersRound, url: "users" },
-        { title: "Mi Cuenta", Icon: UserRound, url: "accounts/me" },
+        { title: "Mi Cuenta", Icon: UserRound, url: "my-account" },
     ];
 
     return (

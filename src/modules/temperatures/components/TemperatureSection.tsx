@@ -1,10 +1,9 @@
-import { showToast } from "@/components/ShowToast";
-import { Title } from "@/components/Text";
-import { SuccessToaster } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Pressable from "@/modules/animations/PressableAnimation";
-import DashboardSection from "@/modules/dashboard/components/DashboardSection";
+import { Title } from "@/modules/common/components/Text";
+import { SuccessToaster } from "@/modules/common/components/toast/Toast";
+import { launchToast } from "@/modules/common/components/toast/ToastLauncher";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -13,10 +12,6 @@ import { useTemperatureStore } from "../stores/temperature-store";
 import type { Temperature } from "../types/temperature.types";
 import TemperatureForm from "./TemperatureForm";
 import TemperatureTable from "./TemperatureTable";
-
-type TemperaturesSectionProps = {
-    className?: string;
-};
 
 type HeaderProps = {
     isOpen: boolean;
@@ -58,7 +53,7 @@ const FORM_VARIANTS = {
     },
 };
 
-export default function TemperatureSection({ className = "" }: TemperaturesSectionProps) {
+export default function TemperatureSection() {
     const [isFormOpen, setFormOpen] = useState(false);
     const [selectedTemperature, setSelectedTemperature] = useState<Temperature | null>(null);
 
@@ -81,7 +76,7 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
             try {
                 if ("id" in payload) {
                     await updateTemperature(payload);
-                    showToast("success", "Temperatura actualizada", "Registro actualizado exitosamente.");
+                    launchToast("success", "Temperatura actualizada", "Registro actualizado exitosamente.");
                     setFormOpen(false);
                 } else {
                     await addTemperature(payload);
@@ -90,7 +85,7 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
                     ));
                 }
             } catch (error) {
-                showToast("error", "Problemas de conexión", "Revise su conexión o intentelo más tarde.");
+                launchToast("error", "Problemas de conexión", "Revise su conexión o intentelo más tarde.");
                 console.error(error);
             } finally {
                 setSelectedTemperature(null);
@@ -103,10 +98,10 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
         async (id: number) => {
             try {
                 await deleteTemperature(id);
-                showToast("success", "Temperatura eliminada", "Registro eliminado exitosamente.");
+                launchToast("success", "Temperatura eliminada", "Registro eliminado exitosamente.");
                 setFormOpen(false);
             } catch (error) {
-                showToast("error", "Problemas de conexión", "No se pudo eliminar el registro. Inténtelo más tarde.");
+                launchToast("error", "Problemas de conexión", "No se pudo eliminar el registro. Inténtelo más tarde.");
                 console.error(error);
             } finally {
                 setSelectedTemperature(null);
@@ -115,7 +110,7 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
         [deleteTemperature]
     );
     return (
-        <DashboardSection className={className}>
+        <>
             <div className="flex flex-col gap-6">
                 <Header isOpen={isFormOpen} handleAddClick={handleAddClick} />
                 <Form
@@ -126,7 +121,7 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
                 />
             </div>
             <Table onRowClick={handleRowClick} />
-        </DashboardSection>
+        </>
     );
 }
 

@@ -1,5 +1,5 @@
-import { Logo } from "@/components/Brand";
 import { Toaster } from "@/components/ui/sonner";
+import { Logo } from "@/modules/common/components/Brand";
 import { Outlet } from "react-router-dom";
 
 export default function AuthLayout() {

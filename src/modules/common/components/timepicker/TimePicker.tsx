@@ -1,14 +1,12 @@
-"use client";
-
 import * as React from "react";
-import { TimePickerInput } from "./time-picker-input";
+import { TimePickerInput } from "./TimePickerInput";
 
-interface TimePickerDemoProps {
+interface TimePickerProps {
     date: Date | undefined;
     setDate: (date: Date | undefined) => void;
 }
 
-export function TimePicker({ date, setDate }: TimePickerDemoProps) {
+export function TimePicker({ date, setDate }: TimePickerProps) {
     const minuteRef = React.useRef<HTMLInputElement>(null);
     const hourRef = React.useRef<HTMLInputElement>(null);
     const secondRef = React.useRef<HTMLInputElement>(null);

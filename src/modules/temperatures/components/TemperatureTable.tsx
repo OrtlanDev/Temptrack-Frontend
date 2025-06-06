@@ -1,4 +1,4 @@
-import { FormHeader } from "@/components/Form";
+import { FormHeader } from "@/modules/common/components/Form";
 import {
     type ColumnDef,
     flexRender,

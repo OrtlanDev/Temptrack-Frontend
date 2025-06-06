@@ -1,10 +1,10 @@
-import { DatePicker } from "@/components/DatePicker";
-import { InputContainer } from "@/components/Form";
-import { TimePicker } from "@/components/timepicker/TimePicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Pressable from "@/modules/animations/PressableAnimation";
+import { DatePicker } from "@/modules/common/components/DatePicker";
+import { InputContainer } from "@/modules/common/components/Form";
+import { TimePicker } from "@/modules/common/components/timepicker/TimePicker";
 import { Calendar, CircleXIcon, Clock, MapPin, Pencil, Plus, Thermometer, Trash2 } from "lucide-react";
 import { PROVINCES } from "../constants/temperature.constants";
 import type { Temperature } from "../types/temperature.types";
