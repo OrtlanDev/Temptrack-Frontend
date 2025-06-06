@@ -5,23 +5,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Pressable from "@/modules/animations/PressableAnimation";
-import { Calendar, CircleXIcon, Clock, MapPin, Thermometer } from "lucide-react";
+import { Calendar, CircleXIcon, Clock, MapPin, Pencil, Plus, Thermometer, Trash2 } from "lucide-react";
 import { PROVINCES } from "../constants/temperature.constants";
 import type { Temperature } from "../types/temperature.types";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { TemperatureSchema, type TemperatureFormValues } from "../schemas/temperature.schema";
 
 type TemperaturesFormProps = {
     initialData?: Temperature | null;
     onSave: (payload: Temperature | Omit<Temperature, "id">) => Promise<void>;
+    onDelete: (id: number) => Promise<void>;
 };
-
-export default function TemperatureForm({ initialData = null, onSave }: TemperaturesFormProps) {
+export default function TemperatureForm({ initialData = null, onSave, onDelete }: TemperaturesFormProps) {
     const initialDateRef = useRef<Date>(initialData ? new Date(initialData.timestamp) : new Date());
     const valueInputRef = useRef<HTMLInputElement>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const {
         register,
@@ -65,6 +66,17 @@ export default function TemperatureForm({ initialData = null, onSave }: Temperat
         }
         valueInputRef.current?.focus();
         await onSave(payload);
+    };
+
+    const handleDelete = async () => {
+        if (initialData?.id && onDelete) {
+            setIsDeleting(true);
+            try {
+                await onDelete(initialData.id);
+            } finally {
+                setIsDeleting(false);
+            }
+        }
     };
 
     return (
@@ -155,22 +167,52 @@ export default function TemperatureForm({ initialData = null, onSave }: Temperat
                     </InputContainer>
                 </div>
             </div>
-            <Pressable className="w-full" scale={0.98}>
-                <Button type="submit" className="w-full rounded-full" disabled={isSubmitting}>
-                    {isSubmitting
-                        ? initialData
-                            ? "Actualizando..."
-                            : "Guardando..."
-                        : initialData
-                        ? "Actualizar"
-                        : "Registrar"}
-                </Button>
-            </Pressable>
+            <div className="flex gap-6">
+                {initialData && (
+                    <Pressable className="w-full" scale={0.98}>
+                        <Button
+                            type="button"
+                            className="w-full btn-destructive rounded-full"
+                            disabled={isDeleting}
+                            onClick={handleDelete}
+                        >
+                            {isDeleting ? (
+                                <div className="flex-center gap-2">
+                                    <div className="loader-light"></div>
+                                    Eliminando...
+                                </div>
+                            ) : (
+                                <div className="flex-center gap-2">
+                                    <Trash2 /> Eliminar
+                                </div>
+                            )}
+                        </Button>
+                    </Pressable>
+                )}
+                <Pressable className="w-full" scale={0.98}>
+                    <Button type="submit" className="w-full rounded-full" disabled={isSubmitting}>
+                        {isSubmitting ? (
+                            <div className="flex-center gap-2">
+                                <div className="loader-light"></div>
+                                {initialData ? "Actualizando" : "Registrando"}
+                            </div>
+                        ) : initialData ? (
+                            <div className="flex-center gap-2">
+                                <Pencil /> Editar
+                            </div>
+                        ) : (
+                            <div className="flex-center gap-2">
+                                <Plus />
+                                Registrar
+                            </div>
+                        )}
+                    </Button>
+                </Pressable>
+            </div>
         </form>
     );
 }
 
-// ProvinceSelector no necesita cambios
 const ProvinceSelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
     return (
         <Select value={value} onValueChange={onChange}>

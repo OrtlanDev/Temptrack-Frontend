@@ -1,4 +1,6 @@
+import { showToast } from "@/components/ShowToast";
 import { Title } from "@/components/Text";
+import { SuccessToaster } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Pressable from "@/modules/animations/PressableAnimation";
@@ -6,6 +8,7 @@ import DashboardSection from "@/modules/dashboard/components/DashboardSection";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
+import { toast } from "sonner";
 import { useTemperatureStore } from "../stores/temperature-store";
 import type { Temperature } from "../types/temperature.types";
 import TemperatureForm from "./TemperatureForm";
@@ -24,6 +27,7 @@ type FormProps = {
     isOpen: boolean;
     selectedTemperature: Temperature | null;
     handleSave: (payload: Temperature | Omit<Temperature, "id">) => Promise<void>;
+    handleDelete: (id: number) => Promise<void>;
 };
 
 type TableProps = {
@@ -60,6 +64,7 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
 
     const addTemperature = useTemperatureStore((state) => state.addTemperature);
     const updateTemperature = useTemperatureStore((state) => state.updateTemperature);
+    const deleteTemperature = useTemperatureStore((state) => state.deleteTemperature);
 
     const handleAddClick = useCallback(() => {
         setSelectedTemperature(null);
@@ -73,22 +78,52 @@ export default function TemperatureSection({ className = "" }: TemperaturesSecti
 
     const handleSave = useCallback(
         async (payload: Temperature | Omit<Temperature, "id">) => {
-            if ("id" in payload) {
-                await updateTemperature(payload);
-                setFormOpen(false);
-            } else {
-                await addTemperature(payload);
+            try {
+                if ("id" in payload) {
+                    await updateTemperature(payload);
+                    showToast("success", "Temperatura actualizada", "Registro actualizado exitosamente.");
+                    setFormOpen(false);
+                } else {
+                    await addTemperature(payload);
+                    toast.custom(() => (
+                        <SuccessToaster title="Temperatura registrada" description="Registro creado exitosamente." />
+                    ));
+                }
+            } catch (error) {
+                showToast("error", "Problemas de conexión", "Revise su conexión o intentelo más tarde.");
+                console.error(error);
+            } finally {
+                setSelectedTemperature(null);
             }
-            setSelectedTemperature(null);
         },
         [addTemperature, updateTemperature]
     );
 
+    const handleDelete = useCallback(
+        async (id: number) => {
+            try {
+                await deleteTemperature(id);
+                showToast("success", "Temperatura eliminada", "Registro eliminado exitosamente.");
+                setFormOpen(false);
+            } catch (error) {
+                showToast("error", "Problemas de conexión", "No se pudo eliminar el registro. Inténtelo más tarde.");
+                console.error(error);
+            } finally {
+                setSelectedTemperature(null);
+            }
+        },
+        [deleteTemperature]
+    );
     return (
         <DashboardSection className={className}>
             <div className="flex flex-col gap-6">
                 <Header isOpen={isFormOpen} handleAddClick={handleAddClick} />
-                <Form isOpen={isFormOpen} selectedTemperature={selectedTemperature} handleSave={handleSave} />
+                <Form
+                    isOpen={isFormOpen}
+                    selectedTemperature={selectedTemperature}
+                    handleSave={handleSave}
+                    handleDelete={handleDelete}
+                />
             </div>
             <Table onRowClick={handleRowClick} />
         </DashboardSection>
@@ -103,7 +138,7 @@ function Header({ isOpen, handleAddClick }: HeaderProps) {
                 <Button
                     onClick={handleAddClick}
                     className={cn(
-                        isOpen && "bg-destructive/90 hover:bg-destructive/80 cursor-pointer",
+                        isOpen && "btn-destructive",
                         "rounded-full min-w-16 shadow-sm active:shadow-none transition-colors"
                     )}
                 >
@@ -119,7 +154,7 @@ function Header({ isOpen, handleAddClick }: HeaderProps) {
     );
 }
 
-function Form({ isOpen, selectedTemperature, handleSave }: FormProps) {
+function Form({ isOpen, selectedTemperature, handleSave, handleDelete }: FormProps) {
     return (
         <div
             style={{
@@ -138,7 +173,11 @@ function Form({ isOpen, selectedTemperature, handleSave }: FormProps) {
                         style={{ willChange: "opacity, transform, filter" }}
                         className="mb-6"
                     >
-                        <TemperatureForm initialData={selectedTemperature} onSave={handleSave} />
+                        <TemperatureForm
+                            initialData={selectedTemperature}
+                            onSave={handleSave}
+                            onDelete={handleDelete}
+                        />
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -148,7 +187,7 @@ function Form({ isOpen, selectedTemperature, handleSave }: FormProps) {
 
 function Table({ onRowClick }: TableProps) {
     return (
-        <div className=" min-h-0 overflow-y-auto overflow-x-hidden scrollbar-custom">
+        <div className=" min-h-0 h-full overflow-y-auto overflow-x-hidden scrollbar-custom">
             <TemperatureTable onRowClick={onRowClick} />
         </div>
     );

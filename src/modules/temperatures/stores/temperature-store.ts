@@ -52,6 +52,7 @@ export const useTemperatureStore = create<TemperatureState>((set, get) => ({
                 temperatures: previousTemps,
                 error: error.message,
             });
+            throw error;
         }
     },
 
@@ -74,6 +75,7 @@ export const useTemperatureStore = create<TemperatureState>((set, get) => ({
                 temperatures: previousTemps,
                 error: error.message,
             });
+            throw error;
         }
     },
 

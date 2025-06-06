@@ -1,3 +1,4 @@
+import { FormHeader } from "@/components/Form";
 import {
     type ColumnDef,
     flexRender,
@@ -8,7 +9,7 @@ import {
 } from "@tanstack/react-table";
 import { formatDistance, subDays } from "date-fns";
 import { es } from "date-fns/locale";
-import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpWideNarrow } from "lucide-react";
+import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpWideNarrow, WifiOff } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTemperatureStore } from "../stores/temperature-store";
 import type { Temperature } from "../types/temperature.types";
@@ -18,13 +19,11 @@ type TemperatureTableProps = {
 };
 
 export default function TemperatureTable({ onRowClick }: TemperatureTableProps) {
-    // Seleccionar únicamente fetchTemperatures, temperatures, isLoading, error
     const fetchTemperatures = useTemperatureStore((state) => state.fetchTemperatures);
     const temperatures = useTemperatureStore((state) => state.temperatures);
     const isLoading = useTemperatureStore((state) => state.isLoading);
     const error = useTemperatureStore((state) => state.error);
 
-    // Llamar a fetchTemperatures UNA SOLA VEZ al montar
     useEffect(() => {
         fetchTemperatures();
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -84,14 +83,27 @@ export default function TemperatureTable({ onRowClick }: TemperatureTableProps) 
         getSortedRowModel: getSortedRowModel(),
     });
 
-    if (isLoading) return <p className="p-4">Cargando...</p>;
-    if (error) return <p className="p-4 text-red-600">Error al cargar datos: {error}</p>;
-    if (temperatures.length === 0) return <p className="p-4">No hay temperaturas registradas.</p>;
-
+    if (isLoading)
+        return (
+            <div className="flex flex-col h-full gap-4">
+                <div className="cloud-loader drop-shadow-lg drop-shadow-sky-800/10"></div>
+            </div>
+        );
+    if (!error && temperatures.length === 0) return <p className="p-4">No hay temperaturas registradas.</p>;
+    if (error && temperatures.length === 0)
+        return (
+            <div className="flex-center flex-col gap-4 h-full">
+                <WifiOff />
+                <FormHeader
+                    title="Error de Conexión"
+                    description="No se ha podido establecer conexión con el servidor. Revise su conexión a internet o intentelo luego."
+                ></FormHeader>
+            </div>
+        );
     return (
         <div className="h-auto min-h-0 scrollbar-custom">
             <table className="w-full table-auto border-collapse select-none">
-                <thead className="c-shadow-sm z-10  sticky top-0">
+                <thead className="c-shadow-sm z-10 sticky top-0">
                     {table.getHeaderGroups().map((headerGroup) => (
                         <tr key={headerGroup.id}>
                             {headerGroup.headers.map((header) => (

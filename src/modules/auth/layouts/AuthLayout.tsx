@@ -16,7 +16,7 @@ export default function AuthLayout() {
                     <Clouds />
                 </div>
             </div>
-            <Toaster position="top-right" />
+            <Toaster position="bottom-right" />
         </>
     );
 }
