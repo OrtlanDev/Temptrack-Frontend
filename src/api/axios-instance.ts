@@ -11,7 +11,7 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
     (config) => {
         const token = localStorage.getItem("access");
-        if (token) {
+        if (token && config.url != "/auth/token/refresh/") {
             config.headers.Authorization = `Bearer ${token}`;
         }
         return config;

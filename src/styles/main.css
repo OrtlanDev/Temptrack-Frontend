@@ -177,24 +177,11 @@
     @apply bg-transparent! shadow-none cursor-pointer rounded-none border-[0_0_1px_0] border-muted-foreground/50 focus:border-secondary-foreground! hover:text-accent-foreground placeholder:text-secondary-foreground  transition-all duration-300 hover:bg-transparent! focus:bg-transparent!;
 }
 
-/* scroll */
-/* Para WebKit */
 .scrollbar-custom::-webkit-scrollbar {
     width: 10px;
     height: 10px;
 }
 
-.scrollbar-custom::-webkit-scrollbar-track {
-    background: #10a01c !important;
-}
-
-.scrollbar-custom::-webkit-scrollbar-thumb {
-    background-color: #992727 !important;
-    border-radius: 10px;
-    border: 2px solid #14269b !important;
-}
-
-/* Para Firefox */
 .scrollbar-custom {
     scrollbar-width: thin;
     scrollbar-color: var(--muted-foreground) #ffffff00;
@@ -258,4 +245,8 @@ input[type="number"] {
 
 .btn-destructive {
     @apply bg-destructive/90 hover:bg-destructive/80 cursor-pointer;
+}
+
+.neumorphic {
+    box-shadow: 10px 10px 20px oklch(0.92 0.0302 229.22), -10px -10px 20px oklch(1 0 none);
 }

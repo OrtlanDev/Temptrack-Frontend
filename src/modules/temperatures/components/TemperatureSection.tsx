@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import Pressable from "@/modules/animations/PressableAnimation";
+import Pressable from "@/modules/common/animations/PressableAnimation";
 import { Title } from "@/modules/common/components/Text";
 import { SuccessToaster } from "@/modules/common/components/toast/Toast";
 import { launchToast } from "@/modules/common/components/toast/ToastLauncher";

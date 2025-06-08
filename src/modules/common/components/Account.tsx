@@ -6,7 +6,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuthStore } from "@/modules/auth/store/auth-store";
-import { LogOut, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 
@@ -47,7 +47,6 @@ export default function UserAvatar() {
                     onClick={handleLogout}
                     className="text-destructive focus:text-destructive hover:text-destructive"
                 >
-                    <LogOut className="h-4 w-4 text-destructive" />
                     <span>Cerrar Sesión</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>

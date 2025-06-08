@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { LoadingAnimation } from "@/modules/animations/LoadingAnimation";
 import { useAuthStore } from "@/modules/auth/store/auth-store";
+import { LoadingAnimation } from "@/modules/common/animations/LoadingAnimation";
 import { FormHeader, InputContainer } from "@/modules/common/components/Form";
 import { ErrorToaster } from "@/modules/common/components/toast/Toast";
 import { useEffect, useRef, useState } from "react";

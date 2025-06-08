@@ -1,10 +1,10 @@
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import UserAvatar from "@/modules/common/components/Account";
+import { useAuthStore } from "@/modules/auth/store/auth-store";
 import { Logo } from "@/modules/common/components/Brand";
 import { NavigationMenuLink } from "@radix-ui/react-navigation-menu";
-import { ThermometerSun, UserRound, UsersRound } from "lucide-react";
+import { LogOut, ThermometerSun, UserRound, UsersRound } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 type NavItemProps = {
@@ -14,6 +14,7 @@ type NavItemProps = {
 };
 
 export default function Navbar() {
+    const logout = useAuthStore((state) => state.logout);
     const navItems = [
         { title: "Analíticas", Icon: ThermometerSun, url: "analytics" },
         { title: "Usuarios", Icon: UsersRound, url: "users" },
@@ -21,7 +22,7 @@ export default function Navbar() {
     ];
 
     return (
-        <nav className="fixed top flex-between flex-col py-4 w-24 h-full z-50 glass c-shadow-md">
+        <nav className="fixed top flex-between flex-col py-6 w-24 h-full z-50 glass c-shadow-md">
             <div className="scale-75">
                 <Logo />
             </div>
@@ -35,7 +36,13 @@ export default function Navbar() {
                     </NavigationMenuList>
                 </NavigationMenu>
             </div>
-            <UserAvatar />
+            {/* <UserAvatar /> */}
+            <div
+                className="flex-center neumorphic rounded-full w-16! h-16! scale-75 text-destructive transition-all duration-300 hover:bg-destructive   hover:text-white!"
+                onClick={logout}
+            >
+                <LogOut />
+            </div>
         </nav>
     );
 }

@@ -13,12 +13,14 @@ interface AuthResponse {
 interface RegisterResponse {
     user: User;
 }
-
-interface IsFirstStart {
+interface RefreshTokenResponse {
+    access: string;
+}
+interface IsFirstStartResponse {
     isFirstStart: boolean;
 }
 
-interface BackendIsFirstStart {
+interface BackendIsFirstStartResponse {
     is_first_start: boolean;
 }
 
@@ -27,6 +29,11 @@ async function login(username: string, password: string): Promise<AuthResponse> 
         username,
         password,
     });
+    return res.data;
+}
+
+async function refreshToken(refresh: string): Promise<RefreshTokenResponse> {
+    const res = await axiosInstance.post<RefreshTokenResponse>("/auth/token/refresh/", { refresh });
     return res.data;
 }
 
@@ -46,13 +53,14 @@ async function registerMeteorologist(username: string, password: string): Promis
     return res.data;
 }
 
-async function isFirstStart(): Promise<IsFirstStart> {
-    const res = await axiosInstance.get<BackendIsFirstStart>("/auth/");
+async function isFirstStart(): Promise<IsFirstStartResponse> {
+    const res = await axiosInstance.get<BackendIsFirstStartResponse>("/auth/");
     return { isFirstStart: res.data.is_first_start };
 }
 
 export const authService = {
     login,
+    refreshToken,
     registerDirector,
     registerMeteorologist,
     isFirstStart,
