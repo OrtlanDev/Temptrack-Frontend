@@ -6,7 +6,7 @@ type DashboardSectionProps = {
     delay?: number;
 };
 
-export default function DashboardSection({ children, className = "", delay = 0.3 }: DashboardSectionProps) {
+export default function DashboardSection({ children, className = "", delay = 0.4 }: DashboardSectionProps) {
     return (
         <motion.section
             className={`container glass c-shadow-md overflow-hidden ${className}`}
