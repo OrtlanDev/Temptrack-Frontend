@@ -1,4 +1,6 @@
 import { Label } from "@radix-ui/react-label";
+import { TriangleAlert } from "lucide-react";
+import type { FieldError } from "react-hook-form";
 
 type IconProps = {
     size?: number;
@@ -15,6 +17,8 @@ type InputContainerProps = {
     id: string;
     label: string;
     icon?: React.ComponentType<IconProps>;
+    error?: FieldError;
+    errorMessage?: string | undefined;
 };
 
 export const FormHeader = ({ title, description }: FormHeaderProps) => (
@@ -24,7 +28,14 @@ export const FormHeader = ({ title, description }: FormHeaderProps) => (
     </div>
 );
 
-export const InputContainer = ({ children, id, label, icon: Icon }: InputContainerProps) => (
+export const InputContainer = ({
+    children,
+    id,
+    label,
+    icon: Icon,
+    error = undefined,
+    errorMessage = "",
+}: InputContainerProps) => (
     <div className="flex flex-col gap-2 relative">
         <Label
             htmlFor={id}
@@ -34,5 +45,11 @@ export const InputContainer = ({ children, id, label, icon: Icon }: InputContain
             {label}
         </Label>
         {children}
+        {error && (
+            <div className="flex-center gap-2 absolute ml-3 top-18 text-destructive">
+                <TriangleAlert className="min-w-4! min-h-4! max-w-4! max-h-4!" />
+                <p className="text-xs ">{errorMessage}</p>
+            </div>
+        )}
     </div>
 );

@@ -6,12 +6,12 @@ type DashboardSectionProps = {
     delay?: number;
 };
 
-export default function DashboardSection({ children, className = "", delay = 0.4 }: DashboardSectionProps) {
+export default function DashboardSection({ children, className = "", delay = 0.325 }: DashboardSectionProps) {
     return (
         <motion.section
             className={`container glass c-shadow-md overflow-hidden ${className}`}
-            initial={{ opacity: 0, y: 40, filter: "blur(1px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0)" }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut", delay }}
         >
             {children}

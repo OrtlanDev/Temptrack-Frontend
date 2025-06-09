@@ -16,21 +16,20 @@ interface IAccountDetailsProps {
 type ActiveForm = "none" | "change" | "delete";
 
 const buttonVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.98, height: 0 },
-    visible: { opacity: 1, y: 0, scale: 1, height: 36, transition: { duration: 0.35, delay: 0.5, ease: "easeOut" } },
-    exit: { opacity: 0, y: 10, scale: 0.98, height: 0, transition: { duration: 0.35, ease: "easeIn" } },
+    hidden: { opacity: 0, y: 20, height: 0 },
+    visible: { opacity: 1, y: 0, height: 36, transition: { duration: 0.35, delay: 0.5, ease: "easeOut" } },
+    exit: { opacity: 0, y: 10, height: 0, transition: { duration: 0.35, ease: "easeIn" } },
 };
 
 const formVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.98, height: 0 },
+    hidden: { opacity: 0, y: 20, height: 0 },
     visible: {
         opacity: 1,
         y: 0,
-        scale: 1,
         height: 250,
         transition: { duration: 0.6, delay: 0.5, ease: "easeInOut" },
     },
-    exit: { opacity: 0, y: 10, scale: 0.98, height: 0, transition: { duration: 0.35, ease: "easeIn" } },
+    exit: { opacity: 0, y: 10, height: 0, transition: { duration: 0.35, ease: "easeIn" } },
 };
 
 export default function AccountDetails({ id, username, role }: IAccountDetailsProps) {

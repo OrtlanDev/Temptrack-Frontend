@@ -30,19 +30,31 @@ export default function ChangePasswordForm({ onChangePassword }: ChangePasswordF
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 w-full">
-            <InputContainer id="oldPassword" label="Contraseña actual">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-12 w-full">
+            <InputContainer
+                id="oldPassword"
+                label="Contraseña actual"
+                error={errors.oldPassword}
+                errorMessage={errors.oldPassword && errors.oldPassword.message}
+                icon={SquareAsterisk}
+            >
                 <Input
                     id="oldPassword"
                     type="password"
                     placeholder="Introdusca su contraseña actual"
                     className="input"
+                    autoFocus
                     {...register("oldPassword")}
                 />
-                {errors.oldPassword && <p className="text-destructive text-xs mt-1">{errors.oldPassword.message}</p>}
             </InputContainer>
 
-            <InputContainer id="newPassword" label="Nueva contraseña">
+            <InputContainer
+                id="newPassword"
+                label="Nueva contraseña"
+                error={errors.newPassword}
+                errorMessage={errors.newPassword && errors.newPassword.message}
+                icon={SquareAsterisk}
+            >
                 <Input
                     id="newPassword"
                     type="password"
@@ -50,7 +62,6 @@ export default function ChangePasswordForm({ onChangePassword }: ChangePasswordF
                     className="input"
                     {...register("newPassword")}
                 />
-                {errors.newPassword && <p className="text-destructive text-xs mt-1">{errors.newPassword.message}</p>}
             </InputContainer>
 
             <Pressable scale={0.98} className="w-full">

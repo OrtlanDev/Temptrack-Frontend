@@ -12,16 +12,13 @@ const tooltipVariants = {
         opacity: 0,
         scale: 0.95,
         y: 20,
-        // filter: "blur(4px)",
     },
     animate: {
         opacity: 1,
         scale: 1,
         y: 0,
         filter: "blur(0px)",
-        // boxShadow: "0 8px 16px rgba(0,0,0,0.12)",
         transition: {
-            // type: "spring",
             stiffness: 300,
             damping: 22,
             duration: 0.35,
