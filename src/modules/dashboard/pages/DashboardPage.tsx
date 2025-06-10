@@ -1,5 +1,5 @@
+import MapSection from "@/modules/temperatures/components/MapSection";
 import TemperatureSection from "@/modules/temperatures/components/TemperatureSection";
-import CubaMap from "../../maps/CubaMap";
 import DashboardSection from "../components/DashboardSection";
 
 function AnalyticsPage() {
@@ -7,7 +7,7 @@ function AnalyticsPage() {
         <div className="flex items-end h-screen w-screen">
             <div className="grid grid-cols-3 grid-rows-3 gap-4 w-full mb-4 h-[calc(100%-2rem)]">
                 <DashboardSection className="col-start-1 col-end-3 row-start-1 row-end-3">
-                    <CubaMap />
+                    <MapSection />
                 </DashboardSection>
 
                 <DashboardSection delay={0.4} className="flex flex-col col-start-3 col-end-4 row-start-1 row-end-4">

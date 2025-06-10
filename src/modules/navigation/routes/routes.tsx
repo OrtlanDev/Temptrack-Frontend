@@ -1,7 +1,7 @@
 import AuthLayout from "@/modules/auth/layouts/AuthLayout";
 import LoginPage from "@/modules/auth/pages/LoginPage";
 import RegisterPage from "@/modules/auth/pages/RegisterPage";
-import AnalyticsPage from "@/modules/dashboard/pages/AnalyticsPage";
+import AnalyticsPage from "@/modules/dashboard/pages/DashboardPage";
 import MyAccountPage from "@/modules/dashboard/pages/MyAccountPage";
 import UsersPage from "@/modules/dashboard/pages/UsersPage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
