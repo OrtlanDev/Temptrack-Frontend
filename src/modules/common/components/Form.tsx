@@ -46,7 +46,7 @@ export const InputContainer = ({
         </Label>
         {children}
         {error && (
-            <div className="flex-center gap-2 absolute ml-3 top-18 text-destructive">
+            <div className="flex items-center gap-2 absolute ml-3 w-full top-18 text-destructive">
                 <TriangleAlert className="min-w-4! min-h-4! max-w-4! max-h-4!" />
                 <p className="text-xs ">{errorMessage}</p>
             </div>

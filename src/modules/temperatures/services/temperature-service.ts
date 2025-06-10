@@ -1,5 +1,11 @@
 import axiosInstance from "@/api/axios-instance";
+import type { CubaMapAnalytics } from "../types/map.types";
 import type { Temperature } from "../types/temperature.types";
+
+export type AnalyticsParams = {
+    start?: string;
+    end?: string;
+};
 
 async function getAllTemperatures(): Promise<Temperature[]> {
     const res = await axiosInstance.get<Temperature[]>("/temperatures/");
@@ -25,8 +31,16 @@ async function deleteTemperature(id: number): Promise<void> {
     await axiosInstance.delete(`/temperatures/${id}/`);
 }
 
-async function getTemperatureAnalytics(): Promise<void> {
-    await axiosInstance.get(`/temperatures/average/`);
+export async function getAnalytics(params?: AnalyticsParams): Promise<CubaMapAnalytics> {
+    const queryParams = new URLSearchParams();
+
+    if (params?.start) queryParams.append("start", params.start);
+    if (params?.end) queryParams.append("end", params.end);
+
+    const url = `/temperatures/average/${queryParams.toString() ? `?${queryParams}` : ""}`;
+
+    const response = await axiosInstance.get<CubaMapAnalytics>(url);
+    return response.data;
 }
 export const temperatureService = {
     getAllTemperatures,
@@ -34,7 +48,7 @@ export const temperatureService = {
     createTemperature,
     updateTemperature,
     deleteTemperature,
-    getTemperatureAnalytics,
+    getAnalytics,
 };
 
 export default temperatureService;

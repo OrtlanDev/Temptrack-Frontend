@@ -14,4 +14,5 @@ export const PROVINCES = [
     "Granma",
     "Santiago de Cuba",
     "Guantánamo",
+    "Isla de la Juventud",
 ];

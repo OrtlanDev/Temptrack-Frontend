@@ -1,7 +1,8 @@
-import axiosInstance from "@/api/axios-instance";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { provinces, type Province } from "../data/provinces";
+import temperatureService from "../services/temperature-service";
+import { useTemperatureStore } from "../stores/temperature-store";
 import type { CubaMapAnalytics } from "../types/map.types";
 import { getFillColor, getTemperatureValue } from "../utils/map-utils";
 import ProvinceMap from "./ProvinceMap";
@@ -13,19 +14,19 @@ type CubaMapProps = {
 const CubaMap = ({ selectedMode }: CubaMapProps) => {
     const [provinceList, setProvinceList] = useState<Province[]>(provinces.map((p) => ({ ...p })));
     const [temperatureData, setTemperatureData] = useState<CubaMapAnalytics | null>(null);
+    const analytics = useTemperatureStore((state) => state.analytics);
 
-    // Fetch inicial
     useEffect(() => {
         async function fetchTemperature() {
             try {
-                const { data } = await axiosInstance.get<CubaMapAnalytics>("/temperatures/average/");
+                const data = await temperatureService.getAnalytics();
                 setTemperatureData(data);
             } catch (err) {
                 console.error("Error al cargar datos de temperatura", err);
             }
         }
         fetchTemperature();
-    }, []);
+    }, [analytics]);
 
     const toggleProvince = useCallback((id: string) => {
         setProvinceList((list) =>

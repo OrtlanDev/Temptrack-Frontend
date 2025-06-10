@@ -1,4 +1,3 @@
-import type { LabelParams } from "@/modules/maps/types/label";
 import { motion, type MotionProps } from "framer-motion";
 import React from "react";
 import type { Province } from "../data/provinces";

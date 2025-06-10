@@ -26,8 +26,8 @@ export const getTemperatureValue = (
 export const getFillColor = (temp: number | null): string => {
     if (temp === null) return "#00000020";
     const ratio = (temp - TEMP_MIN) / (TEMP_MAX - TEMP_MIN);
-    const r = Math.round(255 * ratio + 100 * (1 - ratio));
-    const g = Math.round(120 * ratio + 180 * (1 - ratio));
-    const b = Math.round(100 * ratio + 255 * (1 - ratio));
+    const r = Math.round(225 * ratio + 100 * (1 - ratio));
+    const g = Math.round(150 * ratio + 180 * (1 - ratio));
+    const b = Math.round(100 * ratio + 225 * (1 - ratio));
     return `rgb(${r},${g},${b})`;
 };

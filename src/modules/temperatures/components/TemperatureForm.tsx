@@ -5,7 +5,7 @@ import Pressable from "@/modules/common/animations/PressableAnimation";
 import { DatePicker } from "@/modules/common/components/DatePicker";
 import { InputContainer } from "@/modules/common/components/Form";
 import { TimePicker } from "@/modules/common/components/timepicker/TimePicker";
-import { Calendar, CircleXIcon, Clock, MapPin, Pencil, Plus, Thermometer, Trash2 } from "lucide-react";
+import { Calendar, Clock, MapPin, Pencil, Plus, Thermometer, Trash2 } from "lucide-react";
 import { PROVINCES } from "../constants/temperature.constants";
 import type { Temperature } from "../types/temperature.types";
 
@@ -83,7 +83,13 @@ export default function TemperatureForm({ initialData = null, onSave, onDelete }
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-2">
             <div className="flex flex-col gap-12">
                 <div className="grid grid-cols-2 gap-6">
-                    <InputContainer id="TemperatureValue" label="Temperatura (°C)" icon={Thermometer}>
+                    <InputContainer
+                        id="TemperatureValue"
+                        label="Temperatura (°C)"
+                        icon={Thermometer}
+                        error={errors.value}
+                        errorMessage={errors.value && errors.value.message}
+                    >
                         <Input
                             id="TemperatureValue"
                             type="number"
@@ -99,26 +105,29 @@ export default function TemperatureForm({ initialData = null, onSave, onDelete }
                                 valueInputRef.current = e;
                             }}
                         />
-                        {errors.value && (
-                            <div className="flex-center gap-2 absolute top-16 text-destructive">
-                                <CircleXIcon className="min-w-4! min-h-4! max-w-4! max-h-4!" />
-                                <p className="text-xs ">{errors.value.message}</p>
-                            </div>
-                        )}
                     </InputContainer>
-                    <InputContainer id="TemperatureProvince" label="Provincia" icon={MapPin}>
+                    <InputContainer
+                        id="TemperatureProvince"
+                        label="Provincia"
+                        icon={MapPin}
+                        error={errors.location}
+                        errorMessage={errors.location && errors.location.message}
+                    >
                         <Controller
                             name="location"
                             control={control}
                             render={({ field }) => <ProvinceSelector value={field.value} onChange={field.onChange} />}
                         />
-                        {errors.location && (
-                            <p className="text-destructive text-xs absolute">{errors.location.message}</p>
-                        )}
                     </InputContainer>
                 </div>
                 <div className="grid grid-cols-2 gap-6">
-                    <InputContainer id="DateValue" label="Fecha" icon={Calendar}>
+                    <InputContainer
+                        id="DateValue"
+                        label="Fecha"
+                        icon={Calendar}
+                        error={errors.timestamp}
+                        errorMessage={errors.timestamp && errors.timestamp.message}
+                    >
                         <Controller
                             name="timestamp"
                             control={control}
@@ -140,7 +149,6 @@ export default function TemperatureForm({ initialData = null, onSave, onDelete }
                                 />
                             )}
                         />
-                        {errors.timestamp && <p className="text-red-600 text-sm">{errors.timestamp.message}</p>}
                     </InputContainer>
                     <InputContainer id="TemperatureTime" label="Hora (hh:mm:ss)" icon={Clock}>
                         <Controller

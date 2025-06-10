@@ -8,8 +8,8 @@ type Mode = "average" | "warm" | "cold";
 
 const BUTTON_CONFIG = [
     { mode: "average" as const, label: "Promedio", Icon: Thermometer },
-    { mode: "warm" as const, label: "Más cálidas", Icon: ThermometerSun },
-    { mode: "cold" as const, label: "Más frías", Icon: ThermometerSnowflake },
+    { mode: "warm" as const, label: "Máximas", Icon: ThermometerSun },
+    { mode: "cold" as const, label: "Mínimas", Icon: ThermometerSnowflake },
 ];
 
 export default function MapSection() {
@@ -23,6 +23,9 @@ export default function MapSection() {
         <div className="flex flex-col w-full h-full">
             <div className="flex-between">
                 <Title title="Mapa Térmico" />
+                {/* <div>
+                    <DateRangeForm />
+                </div> */}
                 <div className="flex-center neumorphic rounded-full p-4 space-x-2">
                     {BUTTON_CONFIG.map(({ mode, label, Icon }) => (
                         <ToggleButton
