@@ -4,10 +4,10 @@
 
 :root {
     /* map */
-    --map-province-active: oklch(29.3% 0.066 243.157);
-    --map-province-inactive: oklch(0.84 0.046 238.14);
+    --map-province-active: oklch(0.48 0.1142 245.26);
+    --map-province-inactive: oklch(29.3% 0.066 243.157);
     --map-province-stroke-active: oklch(0.48 0.1142 245.26);
-    --map-province-stroke-inactive: oklch(0.72 0.0479 245.48);
+    --map-province-stroke-inactive: oklch(0.48 0.1142 245.26);
     /* others */
     --radius: 0.625rem;
     --background: oklch(1 0 0);
@@ -95,6 +95,7 @@
 }
 
 .loader-light {
+    color: var(--color-sky-600);
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -249,4 +250,11 @@ input[type="number"] {
 
 .neumorphic {
     box-shadow: 10px 10px 20px oklch(0.92 0.0302 229.22), -10px -10px 20px oklch(1 0 none);
+}
+
+.map-btn {
+    @apply text-foreground rounded-full hover:bg-sky-200 shadow-none cursor-pointer transition-all duration-150;
+}
+g:hover g {
+    display: none;
 }

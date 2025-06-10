@@ -1,46 +1,70 @@
+// Province.tsx
 import { motion, type MotionProps } from "framer-motion";
-import type { Province } from "./provinces";
+import React from "react";
+import type { Province } from "./types/provinces";
 
-interface RegionPathProps {
-    id: number;
+export type LabelParams = {
+    x: number;
+    y: number;
+    label: string;
+};
+
+type RegionPathProps = {
     province: Province;
-    name: string;
-    coordinates: string;
     fill: string;
     stroke: string;
-    animate?: MotionProps["animate"];
-    onClick?: (event: React.MouseEvent<SVGPathElement>) => void;
-    onHoverStart: (e: React.MouseEvent<SVGPathElement>, province: Province) => void;
+    animate: MotionProps["animate"];
+    onClick: () => void;
+    onHoverStart: (e: React.MouseEvent<SVGPathElement>) => void;
     onHoverEnd: () => void;
-}
+    label: () => string;
+    renderLabel?: (params: LabelParams) => React.ReactNode;
+};
 
 const RegionPath: React.FC<RegionPathProps> = ({
-    id,
     province,
-    name,
-    coordinates,
-    stroke,
     fill,
+    stroke,
     animate,
     onClick,
     onHoverStart,
     onHoverEnd,
+    label,
+    renderLabel,
 }) => {
+    // Usamos directamente las coordenadas del centro precomputadas
+    const { x, y } = province;
+
     return (
-        <motion.path
-            id={id}
-            data-name={name}
-            d={coordinates}
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={0.5}
-            className="cursor-pointer hover:opacity-75! transition-all"
-            onClick={onClick}
-            transition={{ duration: 0.3 }}
-            animate={animate}
-            onMouseEnter={(e) => onHoverStart(e, province)}
-            onMouseLeave={() => onHoverEnd()}
-        />
+        <g>
+            <motion.path
+                id={province.id}
+                d={province.coordinates}
+                fill={fill}
+                stroke={stroke}
+                strokeWidth={0.5}
+                className="cursor-pointer hover:opacity-75 transition-all"
+                onClick={onClick}
+                onMouseEnter={onHoverStart}
+                onMouseLeave={onHoverEnd}
+                animate={animate}
+                transition={{ duration: 0.3 }}
+            />
+
+            {renderLabel ? (
+                renderLabel({ x, y, label })
+            ) : (
+                <text
+                    x={x}
+                    y={y}
+                    textAnchor="middle"
+                    alignmentBaseline="central"
+                    style={{ pointerEvents: "none", fontSize: 12, fill: "#333" }}
+                >
+                    {label()}
+                </text>
+            )}
+        </g>
     );
 };
 
