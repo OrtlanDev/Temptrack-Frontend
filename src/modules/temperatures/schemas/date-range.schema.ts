@@ -33,7 +33,7 @@ export const DateRangeSchema = z
             return new Date(startDate).getTime() <= new Date(endDate).getTime();
         },
         {
-            message: "La fecha de inicio debe ser anterior o igual a la fecha de fin",
+            message: "La fecha de inicio debe ser anterior o igual a la de fin",
             path: ["endDate"],
         }
     );

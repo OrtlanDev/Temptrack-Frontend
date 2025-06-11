@@ -249,7 +249,7 @@ input[type="number"] {
 }
 
 .neumorphic {
-    box-shadow: 10px 10px 20px oklch(0.92 0.0302 229.22), -10px -10px 20px oklch(1 0 none);
+    box-shadow: 10px 10px 20px oklch(0.92 0.0302 229.22), -10px -10px 20px oklch(0.96 0.0025 228.78);
 }
 
 .map-btn {

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import Pressable from "@/modules/common/animations/PressableAnimation";
 import { DatePicker } from "@/modules/common/components/DatePicker";
 import { InputContainer } from "@/modules/common/components/Form";
-import { Calendar } from "lucide-react";
+import { Calendar, RotateCcw } from "lucide-react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
@@ -83,106 +83,68 @@ export default function DateRangeForm({ initialData = null, onSave, onDelete }: 
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-2">
-            <div className="flex flex-col gap-12">
-                <div className="grid grid-cols-2 gap-6">
-                    <InputContainer
-                        id="StartDate"
-                        label="Fecha inicio"
-                        icon={Calendar}
-                        error={errors.startDate}
-                        errorMessage={errors.startDate && errors.startDate.message}
-                    >
-                        <Controller
-                            name="startDate"
-                            control={control}
-                            render={({ field }) => {
-                                // Para DatePicker esperamos un Date o null
-                                const valueDate = field.value ? new Date(`${field.value}T00:00:00`) : null;
-                                return (
-                                    <DatePicker
-                                        ref={(el: any) => {
-                                            // Si tu DatePicker expone ref a <input>, adaptarlo; aquí solo para ejemplo
-                                            if (el && el.inputRef) {
-                                                startDateRef.current = el.inputRef;
-                                            }
-                                        }}
-                                        value={valueDate}
-                                        onChange={(date) => {
-                                            if (date) {
-                                                const formatted = formatDateToYYYYMMDD(date);
-                                                field.onChange(formatted);
-                                            } else {
-                                                field.onChange("");
-                                            }
-                                        }}
-                                    />
-                                );
-                            }}
-                        />
-                    </InputContainer>
-                    <InputContainer
-                        id="EndDate"
-                        label="Fecha fin"
-                        icon={Calendar}
-                        error={errors.endDate}
-                        errorMessage={errors.endDate && errors.endDate.message}
-                    >
-                        <Controller
-                            name="endDate"
-                            control={control}
-                            render={({ field }) => {
-                                const valueDate = field.value ? new Date(`${field.value}T00:00:00`) : null;
-                                return (
-                                    <DatePicker
-                                        value={valueDate}
-                                        onChange={(date) => {
-                                            if (date) {
-                                                const formatted = formatDateToYYYYMMDD(date);
-                                                field.onChange(formatted);
-                                            } else {
-                                                field.onChange("");
-                                            }
-                                        }}
-                                    />
-                                );
-                            }}
-                        />
-                    </InputContainer>
-                </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex-between gap-6 absolute bottom-0">
+            <div className="grid grid-cols-2 gap-6">
+                <InputContainer id="StartDate" label="Fecha inicio" icon={Calendar}>
+                    <Controller
+                        name="startDate"
+                        control={control}
+                        render={({ field }) => {
+                            // Para DatePicker esperamos un Date o null
+                            const valueDate = field.value ? new Date(`${field.value}T00:00:00`) : null;
+                            return (
+                                <DatePicker
+                                    ref={(el: any) => {
+                                        // Si tu DatePicker expone ref a <input>, adaptarlo; aquí solo para ejemplo
+                                        if (el && el.inputRef) {
+                                            startDateRef.current = el.inputRef;
+                                        }
+                                    }}
+                                    value={valueDate}
+                                    onChange={(date) => {
+                                        if (date) {
+                                            const formatted = formatDateToYYYYMMDD(date);
+                                            field.onChange(formatted);
+                                        } else {
+                                            field.onChange("");
+                                        }
+                                    }}
+                                />
+                            );
+                        }}
+                    />
+                </InputContainer>
+                <InputContainer id="EndDate" label="Fecha fin" icon={Calendar}>
+                    <Controller
+                        name="endDate"
+                        control={control}
+                        render={({ field }) => {
+                            const valueDate = field.value ? new Date(`${field.value}T00:00:00`) : null;
+                            return (
+                                <DatePicker
+                                    value={valueDate}
+                                    onChange={(date) => {
+                                        if (date) {
+                                            const formatted = formatDateToYYYYMMDD(date);
+                                            field.onChange(formatted);
+                                        } else {
+                                            field.onChange("");
+                                        }
+                                    }}
+                                />
+                            );
+                        }}
+                    />
+                </InputContainer>
             </div>
             <div className="flex gap-6">
-                {initialData && onDelete && (
-                    <Pressable className="w-full" scale={0.98}>
-                        <Button
-                            type="button"
-                            className="w-full btn-destructive rounded-full"
-                            disabled={isDeleting}
-                            onClick={handleDelete}
-                        >
-                            {isDeleting ? (
-                                <div className="flex-center gap-2">
-                                    <div className="loader-light"></div>
-                                    Eliminando...
-                                </div>
-                            ) : (
-                                <div className="flex-center gap-2">Eliminar</div>
-                            )}
-                        </Button>
-                    </Pressable>
-                )}
                 <Pressable className="w-full" scale={0.98}>
-                    <Button type="submit" className="w-full rounded-full" disabled={isSubmitting}>
-                        {isSubmitting ? (
-                            <div className="flex-center gap-2">
-                                <div className="loader-light"></div>
-                                {initialData ? "Actualizando" : "Registrando"}
-                            </div>
-                        ) : initialData ? (
-                            <div className="flex-center gap-2">Editar</div>
-                        ) : (
-                            <div className="flex-center gap-2">Registrar</div>
-                        )}
+                    <Button
+                        type="submit"
+                        className="w-full min-h-10 min-w-10 neumorphic bg-sky-50 text-foreground p-4 rounded-full"
+                        disabled={isSubmitting}
+                    >
+                        <RotateCcw />
                     </Button>
                 </Pressable>
             </div>

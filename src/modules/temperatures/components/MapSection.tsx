@@ -3,6 +3,7 @@ import ToggleButton from "@/modules/temperatures/components/MapButton";
 import { Thermometer, ThermometerSnowflake, ThermometerSun } from "lucide-react";
 import { useCallback, useState } from "react";
 import CubaMap from "./CubaMap";
+import DateRangeForm from "./DateRangeForm";
 
 type Mode = "average" | "warm" | "cold";
 
@@ -20,25 +21,28 @@ export default function MapSection() {
     }, []);
 
     return (
-        <div className="flex flex-col w-full h-full">
-            <div className="flex-between">
-                <Title title="Mapa Térmico" />
-                {/* <div>
-                    <DateRangeForm />
-                </div> */}
-                <div className="flex-center neumorphic rounded-full p-4 space-x-2">
-                    {BUTTON_CONFIG.map(({ mode, label, Icon }) => (
-                        <ToggleButton
-                            key={mode}
-                            isActive={selectedMode === mode}
-                            onClick={() => handleModeClick(mode)}
-                            label={label}
-                            Icon={Icon}
-                        />
-                    ))}
+        <div className="flex flex-col w-full h-full relative">
+            <Title title="Mapa Térmico" />
+            <CubaMap selectedMode={selectedMode} />
+
+            <div className="flex flex-col">
+                <div className="flex justify-between items-end">
+                    <div className="">
+                        <DateRangeForm />
+                    </div>
+                    <div className="flex-center neumorphic rounded-full p-4 space-x-2">
+                        {BUTTON_CONFIG.map(({ mode, label, Icon }) => (
+                            <ToggleButton
+                                key={mode}
+                                isActive={selectedMode === mode}
+                                onClick={() => handleModeClick(mode)}
+                                label={label}
+                                Icon={Icon}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
-            <CubaMap selectedMode={selectedMode} />
         </div>
     );
 }
