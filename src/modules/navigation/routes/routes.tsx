@@ -3,7 +3,6 @@ import LoginPage from "@/modules/auth/pages/LoginPage";
 import RegisterPage from "@/modules/auth/pages/RegisterPage";
 import AnalyticsPage from "@/modules/dashboard/pages/DashboardPage";
 import MyAccountPage from "@/modules/dashboard/pages/MyAccountPage";
-import UsersPage from "@/modules/dashboard/pages/UsersPage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./PrivateRoute";
 
@@ -20,7 +19,6 @@ export default function AppRoutes() {
 
                 <Route path="/dashboard" element={<PrivateRoute />}>
                     <Route path="analytics" element={<AnalyticsPage />} />
-                    <Route path="users" element={<UsersPage />} />
                     <Route path="my-account" element={<MyAccountPage />} />
                 </Route>
 

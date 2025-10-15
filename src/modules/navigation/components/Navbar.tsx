@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/modules/auth/store/auth-store";
 import { Logo } from "@/modules/common/components/Brand";
 import { NavigationMenuLink } from "@radix-ui/react-navigation-menu";
-import { LogOut, ThermometerSun, UserRound, UsersRound } from "lucide-react";
+import { LogOut, ThermometerSun, UserRound } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 type NavItemProps = {
@@ -17,18 +17,17 @@ export default function Navbar() {
     const logout = useAuthStore((state) => state.logout);
     const navItems = [
         { title: "Analíticas", Icon: ThermometerSun, url: "analytics" },
-        { title: "Usuarios", Icon: UsersRound, url: "users" },
-        { title: "Mi Cuenta", Icon: UserRound, url: "my-account" },
+        { title: "Cuentas", Icon: UserRound, url: "my-account" },
     ];
 
     return (
-        <nav className="fixed top flex-between flex-col py-6 w-24 h-full z-50 glass c-shadow-md">
+        <nav className="fixed top flex-between w-full h-20 md:flex-col py-6 md:w-24 md:h-full z-50 glass c-shadow-md">
             <div className="scale-75">
                 <Logo />
             </div>
             <div className="flex-center flex-col">
                 <NavigationMenu>
-                    <NavigationMenuList className="flex-center flex-col gap-4">
+                    <NavigationMenuList className="flex-center md:flex-col gap-4">
                         {navItems.map((item) => (
                             <NavLinkItem key={item.url} {...item} />
                         ))}

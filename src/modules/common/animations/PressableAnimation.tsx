@@ -1,4 +1,3 @@
-// Pressable.tsx
 import { motion } from "framer-motion";
 import { type MouseEventHandler, type ReactNode } from "react";
 

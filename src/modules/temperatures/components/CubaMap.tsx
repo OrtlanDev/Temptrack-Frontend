@@ -1,41 +1,49 @@
 import { motion } from "framer-motion";
+import type { Mode } from "fs";
 import { useCallback, useEffect, useState } from "react";
 import { provinces, type Province } from "../data/provinces";
 import temperatureService from "../services/temperature-service";
 import { useTemperatureStore } from "../stores/temperature-store";
 import type { CubaMapAnalytics } from "../types/map.types";
+import type { ProvinceStats } from "../types/province-stats.types";
 import { getFillColor, getTemperatureValue } from "../utils/map-utils";
 import ProvinceMap from "./ProvinceMap";
 
 type CubaMapProps = {
-    selectedMode: string;
+    selectedMode: Mode;
+    onProvinceSelect: (stats: ProvinceStats) => void;
 };
 
-const CubaMap = ({ selectedMode }: CubaMapProps) => {
-    const [provinceList, setProvinceList] = useState<Province[]>(provinces.map((p) => ({ ...p })));
+export default function CubaMap({ selectedMode, onProvinceSelect }: CubaMapProps) {
+    const [provinceList, setProvinceList] = useState(provinces.map((p) => ({ ...p, isActive: false })));
     const [temperatureData, setTemperatureData] = useState<CubaMapAnalytics | null>(null);
-    const analytics = useTemperatureStore((state) => state.analytics);
+    const analyticsVersion = useTemperatureStore((s) => s.analytics);
 
     useEffect(() => {
-        async function fetchTemperature() {
-            try {
-                const data = await temperatureService.getAnalytics();
-                setTemperatureData(data);
-            } catch (err) {
-                console.error("Error al cargar datos de temperatura", err);
-            }
-        }
-        fetchTemperature();
-    }, [analytics]);
+        temperatureService
+            .getAnalytics()
+            .then((data) => setTemperatureData(data))
+            .catch((err) => console.error("Error al cargar datos de temperatura", err));
+    }, [analyticsVersion]);
 
-    const toggleProvince = useCallback((id: string) => {
-        setProvinceList((list) =>
-            list.map((prov) => ({
-                ...prov,
-                isActive: prov.id === id,
-            }))
-        );
-    }, []);
+    const handleClick = useCallback(
+        (province: Province) => {
+            setProvinceList((list) =>
+                list.map((prov) => ({
+                    ...prov,
+                    isActive: prov.id === province.id,
+                }))
+            );
+            // Buscamos sus estadísticas en temperatureData.statistics.per_province
+            const stats = temperatureData?.statistics.per_province.find(
+                (p) => p.province.toLowerCase() === province.name.toLowerCase()
+            );
+            if (stats) {
+                onProvinceSelect(stats);
+            }
+        },
+        [temperatureData, onProvinceSelect]
+    );
 
     return (
         <motion.svg
@@ -46,8 +54,8 @@ const CubaMap = ({ selectedMode }: CubaMapProps) => {
             transition={{ duration: 0.8 }}
         >
             {provinceList.map((province) => {
-                const temp = getTemperatureValue(province.name, temperatureData, selectedMode);
-                const fillColor = province.isActive ? "var(--map-province-active)" : getFillColor(temp);
+                const tempValue = getTemperatureValue(province.name, temperatureData, selectedMode);
+                const fillColor = province.isActive ? "var(--map-province-active)" : getFillColor(tempValue);
 
                 return (
                     <ProvinceMap
@@ -59,27 +67,24 @@ const CubaMap = ({ selectedMode }: CubaMapProps) => {
                                 ? "var(--map-province-stroke-active)"
                                 : "var(--map-province-stroke-inactive)"
                         }
-                        onClick={() => toggleProvince(province.id)}
+                        onClick={() => handleClick(province)}
                         animate={{ fill: fillColor }}
                         label={() => {
+                            // opcional: mismo cálculo que antes solo para mostrar la etiqueta
                             const data = temperatureData?.statistics.per_province.find(
                                 (p) => p.province.toLowerCase() === province.name.toLowerCase()
                             );
-
-                            const temp =
+                            const value =
                                 selectedMode === "average"
                                     ? data?.average_temperature
                                     : selectedMode === "warm"
                                     ? data?.max_temperature
                                     : data?.min_temperature;
-
-                            return temp !== undefined && temp !== null ? `${temp.toFixed(1)}°` : "--°";
+                            return value != null ? `${value.toFixed(1)}°` : "--°";
                         }}
                     />
                 );
             })}
         </motion.svg>
     );
-};
-
-export default CubaMap;
+}
